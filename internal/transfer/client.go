@@ -65,13 +65,35 @@ func (c *Client) IsDirectory(remotePath string) (bool, error) {
 // ResolveUploadDestination adds the local basename for directory destinations.
 // A failed directory check leaves the supplied remote path unchanged.
 func (c *Client) ResolveUploadDestination(localPath, remotePath string) string {
-	if strings.HasSuffix(remotePath, "/") {
-		return remotePath + filepath.Base(localPath)
+	base := filepath.Base(localPath)
+	if strings.HasSuffix(remotePath, "/") || strings.HasSuffix(remotePath, `\`) {
+		return remotePath + base
 	}
 	if isDir, err := c.IsDirectory(remotePath); err == nil && isDir {
-		return path.Join(remotePath, filepath.Base(localPath))
+		return remotePathJoin(remotePath, base)
 	}
 	return remotePath
+}
+
+func isWindowsRemotePath(p string) bool {
+	return strings.Contains(p, `\`) && !strings.Contains(p, "/")
+}
+
+func remotePathJoin(dir, elem string) string {
+	if elem == "" || elem == "." {
+		return dir
+	}
+	if isWindowsRemotePath(dir) {
+		return strings.TrimRight(dir, `\`) + `\` + strings.ReplaceAll(elem, "/", `\`)
+	}
+	return path.Join(dir, filepath.ToSlash(elem))
+}
+
+func remotePathDir(p string) string {
+	if isWindowsRemotePath(p) {
+		return filepath.Dir(p)
+	}
+	return path.Dir(p)
 }
 
 func (c *Client) GetSFTPClient() *sftp.Client {

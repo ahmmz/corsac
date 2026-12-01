@@ -2,6 +2,7 @@ package render
 
 import (
 	"fmt"
+	"path"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -463,12 +464,13 @@ func (p *Terminal) credentialIssuePaths(issues []importer.Issue, shownSourceDir 
 	if p.verbose || len(issues) < 2 {
 		return issues
 	}
-	base := filepath.Dir(issues[0].Path)
+	base, _ := issueDirAndBase(issues[0].Path)
 	if base == "." {
 		return issues
 	}
 	for _, issue := range issues[1:] {
-		if filepath.Dir(issue.Path) != base {
+		dir, _ := issueDirAndBase(issue.Path)
+		if dir != base {
 			return issues
 		}
 	}
@@ -477,9 +479,16 @@ func (p *Terminal) credentialIssuePaths(issues []importer.Issue, shownSourceDir 
 	}
 	shortened := append([]importer.Issue(nil), issues...)
 	for i := range shortened {
-		shortened[i].Path = filepath.Base(shortened[i].Path)
+		_, shortened[i].Path = issueDirAndBase(shortened[i].Path)
 	}
 	return shortened
+}
+
+func issueDirAndBase(p string) (string, string) {
+	if strings.Contains(p, `\`) {
+		return filepath.Dir(p), filepath.Base(p)
+	}
+	return path.Dir(p), path.Base(p)
 }
 
 type inspectedCredential struct {

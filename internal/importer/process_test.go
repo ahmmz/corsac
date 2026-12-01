@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -63,12 +64,47 @@ func TestProcessImportFileReadErrorOmitsPath(t *testing.T) {
 	if len(matches) != 1 || matches[0].Error == nil {
 		t.Fatalf("matches = %#v, want one read failure", matches)
 	}
-	const want = "failed to read file: is a directory"
-	if got := matches[0].Error.Error(); got != want {
-		t.Errorf("error = %q, want %q", got, want)
+	got := matches[0].Error.Error()
+	if !strings.HasPrefix(got, "failed to read file: ") || strings.Contains(got, path) {
+		t.Errorf("error = %q, want prefix %q without path %q", got, "failed to read file: ", path)
+	}
+	if runtime.GOOS != "windows" {
+		const want = "failed to read file: is a directory"
+		if got != want {
+			t.Errorf("error = %q, want %q", got, want)
+		}
 	}
 	if matches[0].Path != path {
 		t.Errorf("path = %q, want %q", matches[0].Path, path)
+	}
+}
+
+func TestParseRemoteSource(t *testing.T) {
+	tests := []struct {
+		input      string
+		wantHost   string
+		wantUser   string
+		wantPath   string
+		wantRemote bool
+	}{
+		{input: "10.0.0.1:/etc/shadow", wantHost: "10.0.0.1", wantPath: "/etc/shadow", wantRemote: true},
+		{input: "root@web01:/root/.ssh/id_rsa", wantHost: "web01", wantUser: "root", wantPath: "/root/.ssh/id_rsa", wantRemote: true},
+		{input: `C:\Users\runner\keys.txt`, wantRemote: false},
+		{input: "D:/evidence/keys.txt", wantRemote: false},
+		{input: "c:relative.txt", wantRemote: false},
+		{input: "./local/file:with:colon", wantRemote: false},
+		{input: "/local/path/keys.txt", wantRemote: false},
+		{input: "host:", wantRemote: false},
+		{input: ":path", wantRemote: false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.input, func(t *testing.T) {
+			host, user, remotePath, ok := parseRemoteSource(tc.input)
+			if ok != tc.wantRemote || host != tc.wantHost || user != tc.wantUser || remotePath != tc.wantPath {
+				t.Fatalf("parseRemoteSource(%q) = (%q, %q, %q, %t), want (%q, %q, %q, %t)",
+					tc.input, host, user, remotePath, ok, tc.wantHost, tc.wantUser, tc.wantPath, tc.wantRemote)
+			}
+		})
 	}
 }
 

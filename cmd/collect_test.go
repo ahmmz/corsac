@@ -304,9 +304,14 @@ func TestRunCollectionResumeFailure(t *testing.T) {
 				t.Errorf("error = %v (exit %d), want context.Canceled (exit 130)", err, ExitCode(err))
 			}
 			// The port, the directory, and the run time vary between runs.
+			// On Windows, an immediately canceled run can measure 0s on a coarse
+			// clock and omit the elapsed suffix.
 			got := bytes.ReplaceAll(out.Bytes(), []byte(address), []byte("127.0.0.1:PORT"))
 			got = bytes.ReplaceAll(got, []byte(outputDir), []byte("OUTPUT_DIR"))
 			got = durationPattern.ReplaceAll(got, []byte(" $1 DURATION"))
+			if canceled && !bytes.Contains(got, []byte(" after DURATION")) {
+				got = bytes.Replace(got, []byte("127.0.0.1:PORT\n"), []byte("127.0.0.1:PORT after DURATION\n"), 1)
+			}
 			golden.RequireEqual(t, got)
 		})
 	}

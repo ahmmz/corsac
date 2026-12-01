@@ -388,7 +388,10 @@ func TestTransferProgressResetsBytesAndClockForEachFile(t *testing.T) {
 		if progress.CurrentFile != source || progress.CurrentBytes != int64(size) || progress.TotalBytes != int64(size) || progress.Elapsed > time.Minute {
 			t.Fatalf("transfer retained previous file bytes/clock: %+v", progress)
 		}
-		wantRate := float64(size) / progress.Elapsed.Seconds() / 1024 / 1024
+		var wantRate float64
+		if progress.Elapsed > 0 {
+			wantRate = float64(size) / progress.Elapsed.Seconds() / 1024 / 1024
+		}
 		if progress.RateMiBps != wantRate {
 			t.Fatalf("rate=%f want current-file average=%f", progress.RateMiBps, wantRate)
 		}
@@ -398,5 +401,20 @@ func TestTransferProgressResetsBytesAndClockForEachFile(t *testing.T) {
 	_, _ = client.DownloadFile(ctx, "/next-file", "unused", 0)
 	if progress := client.GetProgress(); progress.CurrentFile != "/next-file" || progress.CurrentBytes != 0 || progress.TotalBytes != 0 {
 		t.Fatalf("next file preflight retained stale progress: %+v", progress)
+	}
+}
+
+func TestRemotePathHelpersPreservePlatformSeparators(t *testing.T) {
+	if got := remotePathJoin("/var/tmp/dest", "sub/file.txt"); got != "/var/tmp/dest/sub/file.txt" {
+		t.Fatalf("remotePathJoin(posix) = %q", got)
+	}
+	if got := remotePathJoin("/var/tmp/dest", "."); got != "/var/tmp/dest" {
+		t.Fatalf("remotePathJoin(posix dot) = %q", got)
+	}
+	if got := remotePathJoin(`C:\Users\dest`, "sub/file.txt"); got != `C:\Users\dest\sub\file.txt` {
+		t.Fatalf("remotePathJoin(windows) = %q", got)
+	}
+	if got := remotePathDir("/var/tmp/dest/file.txt"); got != "/var/tmp/dest" {
+		t.Fatalf("remotePathDir(posix) = %q", got)
 	}
 }
