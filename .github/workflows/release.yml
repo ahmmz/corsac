@@ -33,7 +33,7 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
       - name: Install syft
-        uses: anchore/sbom-action/download-syft@v0.24
+        uses: anchore/sbom-action/download-syft@v0.24.4
       - name: Test release commit
         run: go test ./...
       - name: Build draft release
