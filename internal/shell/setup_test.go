@@ -3,6 +3,7 @@ package shell
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/ahmmz/corsac/internal/credential"
@@ -66,7 +67,7 @@ func TestPreparePreservesCredentialPrivilegeBoundaries(t *testing.T) {
 			}
 			for _, path := range []string{upload, download} {
 				info, err := os.Stat(path)
-				if err != nil || !info.IsDir() || info.Mode().Perm() != 0700 {
+				if err != nil || !info.IsDir() || (runtime.GOOS != "windows" && info.Mode().Perm() != 0700) {
 					t.Fatalf("private transfer directory %s: %v", path, err)
 				}
 			}

@@ -54,6 +54,31 @@ const (
 	KindSSHKey   Kind = "ssh_key"
 )
 
+// parseRemoteSource splits a [user@]host:path import source while ignoring
+// local paths such as Windows drive-letter paths (C:\...) or paths with a
+// separator before the colon.
+func parseRemoteSource(value string) (host, remoteUser, remotePath string, ok bool) {
+	hostPart, remotePath, hasColon := strings.Cut(value, ":")
+	if !hasColon || hostPart == "" || remotePath == "" {
+		return "", "", "", false
+	}
+	if len(hostPart) == 1 && ((hostPart[0] >= 'a' && hostPart[0] <= 'z') || (hostPart[0] >= 'A' && hostPart[0] <= 'Z')) {
+		return "", "", "", false
+	}
+	if strings.ContainsAny(hostPart, `/\`) {
+		return "", "", "", false
+	}
+	host = hostPart
+	if u, h, hasUser := strings.Cut(hostPart, "@"); hasUser {
+		remoteUser = u
+		host = h
+	}
+	if host == "" {
+		return "", "", "", false
+	}
+	return host, remoteUser, remotePath, true
+}
+
 func processPaths(ctx context.Context, paths []string, opts Options, onMatch func(Match)) {
 	for _, pathPattern := range paths {
 		if ctx.Err() != nil {
@@ -69,14 +94,7 @@ func processPaths(ctx context.Context, paths []string, opts Options, onMatch fun
 			continue
 		}
 
-		if hostPart, remotePath, isRemote := strings.Cut(pathPattern, ":"); isRemote {
-			host := hostPart
-			remoteUser := ""
-			if u, h, hasUser := strings.Cut(hostPart, "@"); hasUser {
-				remoteUser = u
-				host = h
-			}
-
+		if host, remoteUser, remotePath, isRemote := parseRemoteSource(pathPattern); isRemote {
 			processRemoteImport(ctx, host, remotePath, remoteUser, opts, onMatch)
 			continue
 		}

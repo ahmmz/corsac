@@ -40,7 +40,16 @@ func TestLocalPathForRemote(t *testing.T) {
 		t.Fatalf("LocalPathForRemote() = %q, want %q", got, want)
 	}
 
-	for _, input := range []string{"../../outside", "/var/../outside", `..\outside`, "/"} {
+	gotWin, err := LocalPathForRemote(root, `C:\Users\admin\.ssh\id_rsa`)
+	if err != nil {
+		t.Fatalf("LocalPathForRemote(windows) error = %v", err)
+	}
+	wantWin := filepath.Join(root, "C", "Users", "admin", ".ssh", "id_rsa")
+	if gotWin != wantWin {
+		t.Fatalf("LocalPathForRemote(windows) = %q, want %q", gotWin, wantWin)
+	}
+
+	for _, input := range []string{"../../outside", "/var/../outside", `..\outside`, "/", "C:", `C:\`} {
 		if got, err := LocalPathForRemote(root, input); err == nil {
 			t.Errorf("LocalPathForRemote(%q) = %q, want error", input, got)
 		}

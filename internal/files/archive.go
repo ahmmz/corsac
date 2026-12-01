@@ -54,7 +54,7 @@ func WriteTarGz(writer io.Writer, sourceDir string, compressionLevel int, exclud
 		if err != nil {
 			return err
 		}
-		header.Name = relPath
+		header.Name = filepath.ToSlash(relPath)
 
 		if err := tarWriter.WriteHeader(header); err != nil {
 			return err

@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"testing"
 )
 
@@ -22,7 +23,7 @@ func TestSaveReconTargetsUsesPrivateSortedFile(t *testing.T) {
 		t.Fatalf("file=%q error=%v", data, err)
 	}
 	info, err := os.Stat(got)
-	if err != nil || info.Mode().Perm() != 0600 {
+	if err != nil || (runtime.GOOS != "windows" && info.Mode().Perm() != 0600) {
 		t.Fatalf("file permissions=%v error=%v", info, err)
 	}
 	if !reflect.DeepEqual(targets, []string{"b.example", "a.example"}) {

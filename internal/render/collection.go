@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"charm.land/lipgloss/v2"
@@ -422,7 +423,7 @@ func (p *Terminal) collectionOutcomeIssue(result *collection.Result) string {
 				return "Outcome not saved"
 			case errors.Is(result.Error, context.Canceled):
 				return "Collection canceled"
-			case strings.Contains(lower, "connection refused"):
+			case errors.Is(result.Error, syscall.ECONNREFUSED), strings.Contains(lower, "connection refused"), strings.Contains(lower, "actively refused it"):
 				return "Connection refused"
 			case strings.Contains(lower, "unable to authenticate"), strings.Contains(lower, "authentication failed"):
 				return "Authentication failed"

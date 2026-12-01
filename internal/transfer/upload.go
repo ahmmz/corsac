@@ -40,7 +40,7 @@ func (c *Client) UploadFile(ctx context.Context, localPath, remotePath string) (
 	}
 	result.SizeBytes = stat.Size()
 
-	remoteDir := filepath.Dir(remotePath)
+	remoteDir := remotePathDir(remotePath)
 	if err := c.sftpClient.MkdirAll(remoteDir); err != nil {
 		result.Error = fmt.Errorf("failed to create remote directory: %w", err)
 		return result, result.Error
@@ -103,7 +103,7 @@ func (c *Client) UploadDirectory(ctx context.Context, localPath, remotePath stri
 			return err
 		}
 
-		destPath := filepath.Join(remotePath, relPath)
+		destPath := remotePathJoin(remotePath, relPath)
 
 		if info.IsDir() {
 			if err := c.sftpClient.MkdirAll(destPath); err != nil {

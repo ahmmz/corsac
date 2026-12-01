@@ -151,7 +151,7 @@ func JoinWithinRoot(root, relative string) (string, error) {
 	}
 
 	normalized := strings.ReplaceAll(relative, `\`, "/")
-	if path.IsAbs(normalized) {
+	if path.IsAbs(normalized) || hasDrivePrefix(normalized) || filepath.IsAbs(filepath.FromSlash(normalized)) {
 		return "", fmt.Errorf("absolute path is not allowed: %q", relative)
 	}
 	for _, component := range strings.Split(normalized, "/") {
@@ -191,8 +191,20 @@ func LocalPathForRemote(root, remotePath string) (string, error) {
 		}
 	}
 
+	if hasDrivePrefix(normalized) {
+		rest := strings.TrimPrefix(normalized[2:], "/")
+		if rest == "" {
+			return "", fmt.Errorf("remote path is empty: %q", remotePath)
+		}
+		normalized = normalized[:1] + "/" + rest
+	}
+
 	relative := strings.TrimPrefix(path.Clean(normalized), "/")
 	return JoinWithinRoot(root, relative)
+}
+
+func hasDrivePrefix(p string) bool {
+	return len(p) >= 2 && ((p[0] >= 'a' && p[0] <= 'z') || (p[0] >= 'A' && p[0] <= 'Z')) && p[1] == ':'
 }
 
 // ValidateOutputName limits profile-controlled names that become filenames.

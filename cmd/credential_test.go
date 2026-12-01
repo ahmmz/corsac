@@ -7,6 +7,7 @@ import (
 	"crypto/rand"
 	"encoding/pem"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -282,6 +283,10 @@ func TestCredentialImport(t *testing.T) {
 		}
 		return []string{writeTestFile(t, filepath.Join(dir, "keys.txt"), keys.String())}
 	}
+	_, missingStatErr := os.Stat(filepath.Join(t.TempDir(), "missing.txt"))
+	if pathErr, ok := errors.AsType[*os.PathError](missingStatErr); ok {
+		missingStatErr = pathErr.Err
+	}
 	for _, test := range []struct {
 		name        string
 		files       func(t *testing.T, dir string) []string
@@ -310,7 +315,7 @@ func TestCredentialImport(t *testing.T) {
 				}
 			},
 			wantErr:    "credential import completed with 1 problem",
-			wantStatus: "! DIR/missing.txt: failed to stat: no such file or directory\n",
+			wantStatus: fmt.Sprintf("! DIR/missing.txt: failed to stat: %v\n", missingStatErr),
 			wantTypes:  []string{"password"},
 		},
 		{
@@ -350,8 +355,10 @@ func TestCredentialImport(t *testing.T) {
 			if err != nil && !isReported(err) {
 				t.Errorf("runCredentialImport() error %q is not marked as reported", err)
 			}
-			if got := strings.ReplaceAll(status.String(), dir, "DIR"); got != test.wantStatus {
-				t.Errorf("status = %q, want %q", got, test.wantStatus)
+			gotStatus := strings.ReplaceAll(status.String(), dir, "DIR")
+			gotStatus = strings.ReplaceAll(gotStatus, `DIR\`, "DIR/")
+			if gotStatus != test.wantStatus {
+				t.Errorf("status = %q, want %q", gotStatus, test.wantStatus)
 			}
 			for _, secret := range []string{password, passphrase} {
 				if strings.Contains(output.String()+status.String(), secret) {

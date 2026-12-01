@@ -247,30 +247,17 @@ func TestVerboseDataDirectory(t *testing.T) {
 	base := t.TempDir()
 	environment := filepath.Join(base, "environment")
 	t.Setenv("CORSAC_DATA_DIR", environment)
-	workingDirectory, err := os.Getwd()
-	if err != nil {
-		t.Fatal(err)
-	}
-	relative, err := filepath.Rel(workingDirectory, filepath.Join(base, "explicit"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	homeDirectory, err := os.UserHomeDir()
-	if err != nil {
-		t.Fatal(err)
-	}
-	fromHome, err := filepath.Rel(homeDirectory, filepath.Join(base, "tilde"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	t.Setenv("HOME", base)
+	t.Setenv("USERPROFILE", base)
+	t.Chdir(base)
 	for _, test := range []struct {
 		name string
 		args []string
 		want string
 	}{
 		{"environment", nil, environment},
-		{"relative_flag", []string{"--data-dir", relative}, filepath.Join(base, "explicit")},
-		{"tilde_flag", []string{"--data-dir", "~/" + filepath.ToSlash(fromHome)}, filepath.Join(base, "tilde")},
+		{"relative_flag", []string{"--data-dir", "explicit"}, filepath.Join(base, "explicit")},
+		{"tilde_flag", []string{"--data-dir", "~/tilde"}, filepath.Join(base, "tilde")},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			stdout, stderr := run(t, 0, append(test.args, "credential", "--verbose")...)

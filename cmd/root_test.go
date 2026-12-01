@@ -3,6 +3,7 @@ package cmd
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -177,8 +178,18 @@ func TestInitDataStore(t *testing.T) {
 		dataStore = previousStore
 	}()
 	dataDir = notDirectory
-	want := `could not open data directory "FILE": mkdir FILE: not a directory`
-	if got := strings.ReplaceAll(errorMessage(initDataStore()), notDirectory, "FILE"); got != want {
-		t.Errorf("initDataStore() error = %q, want %q", got, want)
+	err := initDataStore()
+	if err == nil {
+		t.Fatal("initDataStore() succeeded for a regular file path")
+	}
+	wantPrefix := fmt.Sprintf("could not open data directory %q: ", notDirectory)
+	if !strings.HasPrefix(err.Error(), wantPrefix) {
+		t.Errorf("initDataStore() error = %q, want prefix %q", err.Error(), wantPrefix)
+	}
+	if runtime.GOOS != "windows" {
+		want := `could not open data directory "FILE": mkdir FILE: not a directory`
+		if got := strings.ReplaceAll(err.Error(), notDirectory, "FILE"); got != want {
+			t.Errorf("initDataStore() error = %q, want %q", got, want)
+		}
 	}
 }
