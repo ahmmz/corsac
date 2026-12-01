@@ -1,0 +1,6 @@
+Discovered Hosts
+  * Filter: max-age-days="14"
+
+. No discovered hosts stored
+
+> Tip: Discover hosts with "corsac discover" or "corsac discover scan <targets>"

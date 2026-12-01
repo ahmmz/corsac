@@ -1,0 +1,6 @@
+Discovered Hosts (2)
+Address        Banner   Scope            Seen Last
+192.0.2.10:22  OpenSSH  jump.example:22  2026-01-02 03:04:05
+192.0.2.10:22  OpenSSH  local            2026-01-02 03:04:05
+
+> Tip: Test stored credentials against discovered hosts with "corsac spray"

@@ -1,0 +1,19 @@
+Collection Session #1 . 192.0.2.40:22
+
+* Collection running
+    '- 1/5 artifacts collected . 1 failed . 1 skipped . 1 pending . 1 running
+
+  User     root
+  Profile  default
+  Scope    local
+  Started  2026-01-02 03:04:05
+
+Affected Artifacts
+Type  Path / Command  Status
+File  /tmp/failed     Failed
+File  /tmp/pending    Pending
+File  /tmp/running    Running
+
+> Tip: Inspect or resume this session:
+    $ corsac collect show 1 --verbose
+    $ corsac collect resume 1

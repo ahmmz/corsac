@@ -1,0 +1,9 @@
+  ✘ Collected from 0/1 host in 3s
+    ╰─ 1 failed
+
+  Host          │ Session │ Status │ Issue             
+  ──────────────┼─────────┼────────┼───────────────────
+  192.0.2.12:22 │       - │ Failed │ Connection refused
+  • No session saved for 1 host
+
+  ϟ Tip: Retry failed hosts with "corsac collect --failed"

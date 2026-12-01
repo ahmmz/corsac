@@ -1,0 +1,128 @@
+name: advanced-example
+description: "Example profile using globs, privilege requirements, tar compression, and excludes"
+version: "1.0"
+
+files:
+  # Basic file - no privilege required, no wildcards
+  - path: ~/.bashrc
+    description: User bash configuration
+    max_size_mb: 1
+
+  # Wildcard expansion - collect all user bash histories
+  - path: /home/*/.bash_history
+    description: All user bash command histories
+    max_size_mb: 1
+
+  # Wildcard + privilege requirement
+  - path: /etc/*.conf
+    description: All configuration files in /etc
+    required_privilege: sudo
+    max_size_mb: 5
+
+  # Root-only file
+  - path: /etc/shadow
+    description: Password hashes
+    required_privilege: root
+    max_size_mb: 1
+
+  # Multiple wildcards in path
+  - path: /var/log/*/error.log
+    description: Error logs from all services
+    required_privilege: sudo
+    max_size_mb: 10
+
+  # Character range wildcards
+  - path: /var/log/syslog.[0-9]
+    description: Rotated syslog files
+    required_privilege: sudo
+    max_size_mb: 20
+
+directories:
+  # Basic directory - no privilege, no wildcards
+  - path: ~/.ssh
+    description: User SSH configuration and keys
+    max_size_mb: 10
+    exclude_patterns:
+      - "known_hosts"
+      - "*.pub"
+
+  # Wildcard directory expansion
+  - path: /home/*/.ssh
+    description: All user SSH directories
+    required_privilege: sudo
+    max_size_mb: 50
+    exclude_patterns:
+      - "known_hosts"
+      - "authorized_keys"
+
+  # Compressed directory with privilege
+  - path: /var/log
+    description: System logs (compressed for speed)
+    required_privilege: sudo
+    max_size_mb: 200
+    compressed: true
+
+  # Root-only directory
+  - path: /root
+    description: Root user home directory
+    required_privilege: root
+    max_size_mb: 100
+    exclude_patterns:
+      - "*.log"
+      - "*.cache"
+
+  # Wildcard + compressed (fastest for many small files)
+  - path: /home/*/.config
+    description: All user application configs
+    max_size_mb: 100
+    compressed: true
+
+  # Application-specific wildcards
+  - path: /opt/*/config
+    description: Config directories for all applications in /opt
+    required_privilege: sudo
+    max_size_mb: 50
+
+commands:
+  # Basic command - no privilege required
+  - name: whoami
+    command: whoami
+    description: Current user
+    timeout_seconds: 5
+
+  # Command with privilege requirement
+  - name: network_connections
+    command: netstat -tulpn
+    description: Active network connections
+    required_privilege: sudo
+    timeout_seconds: 10
+
+  # Root-only command
+  - name: shadow_backup
+    command: cat /etc/shadow
+    description: Password hashes
+    required_privilege: root
+    timeout_seconds: 5
+
+  # System enumeration
+  - name: installed_packages
+    command: dpkg -l || rpm -qa
+    description: Installed packages
+    timeout_seconds: 30
+
+  # Process listing with privilege
+  - name: all_processes
+    command: ps aux
+    description: Full process listing
+    required_privilege: sudo
+    timeout_seconds: 10
+
+  # Cron jobs discovery
+  - name: cron_jobs
+    command: |
+      echo "=== User crontab ===" && crontab -l 2>/dev/null;
+      echo "=== System cron ===" && cat /etc/crontab 2>/dev/null;
+      echo "=== Cron.d ===" && ls -la /etc/cron.d/ 2>/dev/null
+    description: User and system cron jobs
+    required_privilege: sudo
+    timeout_seconds: 15

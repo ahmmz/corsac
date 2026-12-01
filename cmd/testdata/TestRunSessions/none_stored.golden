@@ -1,0 +1,6 @@
+Collection Sessions
+  * Filter: host="192.0.2.99:22"
+
+. No collection sessions stored
+
+> Tip: Collect from accessible hosts with "corsac collect"

@@ -1,0 +1,4 @@
+! Download canceled after 1s
+    |- 1 file saved . 1.0 KiB
+    '- Destination: /saved/evidence
+! Could not download /source/unfinished: copy stopped: context canceled

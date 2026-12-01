@@ -1,0 +1,4 @@
+! Download incomplete (1s)
+    |- 1 file saved . 1.0 KiB
+    '- Destination: /saved/evidence
+x Could not download /source/unfinished: remote filesystem unavailable

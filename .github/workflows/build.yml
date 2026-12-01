@@ -1,0 +1,65 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CGO_ENABLED: "0"
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux amd64
+            runner: ubuntu-24.04
+            binary: corsac
+          - name: Linux arm64
+            runner: ubuntu-24.04-arm
+            binary: corsac
+          - name: macOS Intel
+            runner: macos-15-intel
+            binary: corsac
+          - name: macOS Apple Silicon
+            runner: macos-15
+            binary: corsac
+          - name: Windows amd64
+            runner: windows-2025
+            binary: corsac.exe
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Run platform tests
+        run: go test -short ./...
+      - name: Build Corsac
+        run: go build -trimpath -o ${{ matrix.binary }} .
+      - name: Check version output on Unix
+        if: runner.os != 'Windows'
+        run: ./${{ matrix.binary }} --version
+      - name: Check version output on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          .\${{ matrix.binary }} --version

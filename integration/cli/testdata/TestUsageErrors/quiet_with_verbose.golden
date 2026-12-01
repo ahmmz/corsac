@@ -1,0 +1,2 @@
+x The --quiet and --verbose flags cannot be used together
+> Run "corsac credential --help" to see valid flags and arguments

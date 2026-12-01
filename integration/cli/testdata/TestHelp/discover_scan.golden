@@ -1,0 +1,65 @@
+Probe IP ranges, hostnames, or saved hosts for SSH services and save their
+banners and host keys.
+
+With no targets, rescans saved hosts in the current scope on their known ports
+(or --ports if set).
+
+Supported target formats:
+  - CIDR ranges: 10.42.0.0/24
+  - Single IPs: 10.42.0.11
+  - IP ranges: 10.42.0.11-14 (nmap-style) or 10.42.0.[11-14]
+  - Hostnames: example.com
+  - Hostname patterns: ns[01-44].example.com (zero-padded), web[1-5].example.com
+  - Multiple ranges: server[5-7].dc[1-2].example.com expands to every
+    combination
+
+Usage:
+  corsac discover scan [TARGET...] [flags]
+
+Aliases:
+  scan, p
+
+Examples:
+  corsac discover scan
+  corsac discover scan --ports 22,2222
+  corsac discover scan 10.42.0.0/24 --exclude 10.42.0.5/32
+  corsac discover scan -p 22 10.42.0.11-14
+  corsac discover scan -p 22 'ns[01-44].example.com'
+  corsac discover scan -p 22 'server[5-7].dc[1-2].example.com'
+
+Flags:
+      --from-file strings          Read target expressions from files, or - for
+                                   standard input
+  -p, --ports ints                 Ports for supplied targets (overrides saved
+                                   ports when explicitly set) (default [22])
+  -x, --exclude strings            Subnets to exclude from discovery
+      --connect-timeout duration   TCP connection timeout (e.g. 2s)
+      --read-timeout duration      Banner/data read timeout (e.g. 3s)
+      --ssh-timeout duration       SSH handshake timeout (e.g. 5s)
+      --max-rate int               Maximum connections per second (0 is
+                                   unlimited)
+      --max-targets int            Maximum number of unique hosts expanded from
+                                   target patterns (default 1000000)
+      --randomize                  Randomize host discovery order (default true)
+      --throttle                   Use maximum stealth settings (1 worker,
+                                   random order)
+      --honeypot-auth-probe        Probe all hosts with a dummy login to detect
+                                   catch-all honeypots (suspicious banners are
+                                   always probed)
+      --proxy string               Proxy jump host address (e.g.
+                                   10.42.0.14:2222)
+      --proxy-user string          Proxy SSH username (default "root")
+      --proxy-pass string          Proxy SSH password
+      --proxy-key string           Proxy SSH private key path
+      --proxy-fingerprint string   Expected proxy SSH host-key SHA-256
+                                   fingerprint
+  -h, --help                       help for scan
+
+Global Flags:
+  -d, --debug             Show diagnostic details
+  -v, --verbose           Show additional detail
+  -q, --quiet             Show only results and errors
+      --no-color          Disable color
+      --data-dir string   Directory for the database and collected files
+                          (default ".corsac")
+      --concurrency int   Concurrent host operations (default 10)

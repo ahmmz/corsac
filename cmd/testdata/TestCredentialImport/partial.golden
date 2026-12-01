@@ -1,0 +1,4 @@
+! Credential import incomplete for sysadmin
+    '- 1 password added . 1 failed
+
+> Tip: Test stored credentials against discovered hosts with "corsac spray"

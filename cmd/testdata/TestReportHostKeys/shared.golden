@@ -1,0 +1,6 @@
+  * Filter: proxy-scope="local"
+
+k Fingerprint: SHA256:a
+  Scope: local . 2 hosts
+    |- 192.0.2.40:22 . OpenSSH_9.8 . Seen: 2026-01-02 03:04:05
+    '- 192.0.2.41:22 . OpenSSH . Seen: 2026-01-02 03:04:05

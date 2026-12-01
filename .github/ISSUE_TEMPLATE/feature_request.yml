@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest a capability or improvement for Corsac.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first, then your proposed approach. For a large
+        change, open the issue and wait for feedback before you start work.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      options:
+        - Discovery (corsac discover)
+        - Credentials (corsac credential)
+        - Spraying (corsac spray)
+        - Pivoting (--proxy / scopes)
+        - Shells and file transfers (corsac shell / upload / download)
+        - Evidence collection (corsac collect)
+        - Reports and exports (corsac report / export)
+        - Database / storage
+        - CLI / configuration
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the gap or friction you hit, and the workflow it affects.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: >
+        How you would expect this to work: new flags, command behavior,
+        output fields, or database changes.
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways to solve the problem, and why you did not pick them.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: readiness
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched open issues and did not find a duplicate.
+          required: true

@@ -1,0 +1,2 @@
+x Dial tcp 192.0.2.10:22: connection refused
+> Make sure the SSH service is running and the port is open

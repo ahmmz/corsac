@@ -1,0 +1,15 @@
+Credential Inspection . 2 found
+
+k id_ed25519
+  Source       /keys/id_ed25519
+  Credential   SSH Key
+  Encrypted    No
+  Key Type     ED25519
+  Fingerprint  SHA256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  Public Key   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5
+
+# creds.txt
+  Source      /keys/creds.txt
+  Credential  Password
+  User        ops
+  Password    [REDACTED]

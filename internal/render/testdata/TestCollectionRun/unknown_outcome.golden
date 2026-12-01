@@ -1,0 +1,10 @@
+  ✘ Collected from 0/1 host in 3s
+    ╰─ 1 unknown
+
+  Host          │ Session │ Status  │ Issue            
+  ──────────────┼─────────┼─────────┼──────────────────
+  192.0.2.52:22 │      52 │ Unknown │ Outcome not saved
+
+  ϟ Tip: Inspect or resume incomplete sessions:
+    › corsac collect show 52 --verbose
+    › corsac collect resume 52

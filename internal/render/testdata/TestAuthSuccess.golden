@@ -1,0 +1,8 @@
+  ✦ Valid Access
+
+  ◎ 192.0.2.11:22
+    ├─ User: admin · Command Execution · Password · Sudo NOPASSWD
+    ╰─ Hostname: cor01 · OS: Alpine
+
+  ◎ 192.0.2.12:22
+    ╰─ User: admin · Command Execution · Password · Sudo

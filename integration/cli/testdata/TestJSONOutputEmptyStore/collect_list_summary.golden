@@ -1,0 +1,13 @@
+{
+  "sessions": [],
+  "totals": {
+    "sessions": 0,
+    "items": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "bytes": 0
+  },
+  "statuses": {},
+  "hosts": {},
+  "profiles": {}
+}

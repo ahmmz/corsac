@@ -1,0 +1,2 @@
+x A local path and --output cannot be used together
+> Run "corsac download --help" to see valid flags and arguments

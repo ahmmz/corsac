@@ -1,0 +1,46 @@
+  CORSAC v9.8.7
+  Stateful SSH spraying and post-exploitation
+
+Find SSH services, spray credentials, and collect files and command output from
+reachable hosts. State and collected files are stored in the local data
+directory, scoped by proxy.
+
+Usage:
+  corsac [flags]
+  corsac [command]
+
+Discovery Commands:
+  discover     Discover SSH hosts
+
+Access Commands:
+  credential   List and manage SSH credentials
+  spray        Spray SSH credentials across discovered hosts
+  shell        Open an interactive SSH shell on a host
+
+Collection Commands:
+  collect      Collect files and command output from accessible hosts
+  download     Download files or directories from a host
+  upload       Upload files or directories to a host
+
+Reporting Commands:
+  export       Export the datastore as a compressed archive
+  report       Review successful logins and SSH host keys
+
+Additional Commands:
+  version      Print the Corsac version and build details
+  help         Help about any command
+  completion   Generate the autocompletion script for the specified shell
+
+Flags:
+      --concurrency int   Concurrent host operations (default 10)
+      --data-dir string   Directory for the database and collected files
+                          (default ".corsac")
+  -d, --debug             Show diagnostic details
+      --no-color          Disable color
+  -q, --quiet             Show only results and errors
+  -v, --verbose           Show additional detail
+      --version           Print the Corsac version
+  -h, --help              help for corsac
+
+Help:
+  corsac [command] --help

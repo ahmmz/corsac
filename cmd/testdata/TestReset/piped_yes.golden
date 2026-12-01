@@ -1,0 +1,6 @@
+Hosts To Delete (1)
+
+  192.0.2.40:22 . Scope: local
+    |- Banner: OpenSSH_9.8 . Seen: 2026-01-02 03:04:05
+    '- Fingerprint: SHA256:a
+

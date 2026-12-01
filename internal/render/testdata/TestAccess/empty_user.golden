@@ -1,0 +1,7 @@
+  ✦ Valid Access · 1 login · 1 host
+
+  Host          │ User │ Access            │ Privilege │ Type    │ Scope
+  ──────────────┼──────┼───────────────────┼───────────┼─────────┼──────
+  192.0.2.10:22 │      │ Command Execution │ No Sudo   │ SSH Key │ local
+
+  ϟ Tip: Open a shell with "corsac shell" or collect with "corsac collect"

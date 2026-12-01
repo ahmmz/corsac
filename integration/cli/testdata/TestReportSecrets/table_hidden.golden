@@ -1,0 +1,6 @@
+Valid Access . 2 logins . 1/1 host
+Host           User        Access             Privilege    Type      Scope
+192.0.2.10:22  operator    Command Execution  No Sudo      Password  local
+192.0.2.10:22  restricted  Port Forwarding    Not Checked  SSH Key   local
+
+> Tip: Open a shell with "corsac shell" or collect with "corsac collect"

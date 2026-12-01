@@ -1,0 +1,10 @@
+  ✦ Available Shell Targets (2)
+
+  ◎ Target #1 · [2001:db8:abcd:1234::42]:2222
+    ├─ User: OpsUSER · Port Forwarding · SSH Key · Not Checked
+    ├─ Scope: jump.production.region.internal.example:2222
+    ╰─ Last Tested: 2026-11-18
+
+  ◎ Target #2 · 192.0.2.11:22
+    ├─ User: root · Command Execution · Password · Root
+    ╰─ Scope: local

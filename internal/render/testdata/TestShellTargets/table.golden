@@ -1,0 +1,5 @@
+  ✦ Available Shell Targets (1)
+
+  # │ Address       │ User     │ Access            │ Privilege │ Type     │ Scope
+  ──┼───────────────┼──────────┼───────────────────┼───────────┼──────────┼──────
+  1 │ 192.0.2.10:22 │ operator │ Command Execution │ No Sudo   │ Password │ local

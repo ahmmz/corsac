@@ -1,0 +1,6 @@
+Hosts By SSH Key
+  * Filter: max-age-days="14"
+
+. No hosts match these filters
+
+> Tip: Adjust the filters or include older hosts with "corsac discover list --max-age-days 0"

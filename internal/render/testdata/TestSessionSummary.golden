@@ -1,0 +1,31 @@
+  ✦ Collection Summary
+
+  ▲ Collection incomplete
+    ╰─ 1/2 artifacts collected · 0 B · 1 incomplete artifact
+
+  ▸ Sessions    1
+    Completed   0
+    Incomplete  1
+    Failed      0
+
+  ✦ Recent Sessions
+
+  ▸ ID         42
+    Host       192.0.2.10:22
+    User       operator
+    Scope      local
+    Profile    default
+    Status     Incomplete
+    Artifacts  1/2
+    Size       0 B
+    Started    not set
+
+  ✦ Sessions By Host
+
+    ╰─ 192.0.2.10:22 (scope: local)  1 session
+
+  ✦ Sessions By Profile
+
+    ╰─ default  1 session
+
+  ϟ Tip: Inspect a session with "corsac collect show <id>"

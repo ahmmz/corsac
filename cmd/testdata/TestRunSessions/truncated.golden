@@ -1,0 +1,7 @@
+Collection Sessions . 2 of 3
+ID  Host           User  Scope  Profile  Status   Artifacts  Size  Started
+3   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+2   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+! Showing 2 of 3 matching sessions (use --limit 0 for all)
+
+> Tip: Inspect a session with "corsac collect show <id>"

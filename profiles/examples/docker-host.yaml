@@ -1,0 +1,128 @@
+# Docker Host Collection Profile
+# Copy to .corsac/profiles/ to use
+
+name: "docker-host"
+description: "Docker container and image information"
+version: "1.0"
+
+# Docker configuration files
+files:
+  - path: "/var/run/docker.sock"
+    description: "Docker socket (check permissions)"
+    max_size_mb: 1
+
+  - path: "~/.docker/config.json"
+    description: "Docker client configuration"
+    max_size_mb: 1
+
+  - path: "/etc/docker/daemon.json"
+    description: "Docker daemon configuration"
+    max_size_mb: 1
+
+  - path: "/etc/default/docker"
+    description: "Docker daemon defaults"
+    max_size_mb: 1
+
+  - path: "~/.dockercfg"
+    description: "Docker credentials (legacy)"
+    max_size_mb: 1
+
+# Docker directories
+directories:
+  - path: "~/.docker"
+    description: "Docker client configuration directory"
+    max_size_mb: 5
+  - path: "/etc/docker"
+    description: "Docker daemon configuration directory"
+    max_size_mb: 10
+# Docker commands
+commands:
+  - name: "docker_version"
+    command: "docker version --format json 2>/dev/null"
+    description: "Docker version information"
+    timeout_seconds: 5
+
+  - name: "docker_info"
+    command: "docker info --format json 2>/dev/null"
+    description: "Docker system information"
+    timeout_seconds: 10
+
+  - name: "docker_containers"
+    command: "docker ps -a --format json 2>/dev/null"
+    description: "All Docker containers"
+    timeout_seconds: 10
+
+  - name: "docker_containers_running"
+    command: "docker ps --format json 2>/dev/null"
+    description: "Running Docker containers"
+    timeout_seconds: 10
+
+  - name: "docker_images"
+    command: "docker images --format json 2>/dev/null"
+    description: "Docker images"
+    timeout_seconds: 10
+
+  - name: "docker_networks"
+    command: "docker network ls --format json 2>/dev/null"
+    description: "Docker networks"
+    timeout_seconds: 10
+
+  - name: "docker_volumes"
+    command: "docker volume ls --format json 2>/dev/null"
+    description: "Docker volumes"
+    timeout_seconds: 10
+
+  - name: "docker_compose_files"
+    command: "find / -name docker-compose.yml -o -name docker-compose.yaml 2>/dev/null | head -20"
+    description: "Compose file paths"
+    timeout_seconds: 30
+
+  - name: "docker_inspect_containers"
+    command: "docker ps -aq 2>/dev/null | head -5 | xargs -I {} docker inspect {} 2>/dev/null"
+    description: "Container inspect output (first 5)"
+    timeout_seconds: 30
+
+  - name: "docker_container_logs"
+    command: "docker ps -q 2>/dev/null | head -3 | xargs -I {} sh -c 'echo \"=== Container {} ===\"  && docker logs --tail 50 {} 2>&1'"
+    description: "Recent logs from running containers"
+    timeout_seconds: 30
+
+  - name: "docker_socket_permissions"
+    command: "ls -la /var/run/docker.sock 2>/dev/null"
+    description: "Docker socket permissions"
+    timeout_seconds: 3
+
+  - name: "docker_group_members"
+    command: "getent group docker 2>/dev/null"
+    description: "Users in docker group"
+    timeout_seconds: 3
+
+  - name: "docker_swarm_status"
+    command: "docker info --format '{{.Swarm.LocalNodeState}}' 2>/dev/null"
+    description: "Docker Swarm status"
+    timeout_seconds: 5
+
+  - name: "docker_secrets"
+    command: "docker secret ls 2>/dev/null"
+    description: "Docker secrets"
+    timeout_seconds: 5
+
+  - name: "docker_configs"
+    command: "docker config ls 2>/dev/null"
+    description: "Docker configs"
+    timeout_seconds: 5
+
+  - name: "kubernetes_check"
+    command: "test -f ~/.kube/config && echo 'Kubernetes config found' || echo 'No Kubernetes config'"
+    description: "Kubeconfig check"
+    timeout_seconds: 3
+
+  - name: "containerd_check"
+    command: "which containerd 2>/dev/null && containerd --version 2>&1"
+    description: "Containerd version"
+    timeout_seconds: 5
+
+  - name: "podman_check"
+    command: "which podman 2>/dev/null && podman version 2>&1"
+    description: "Podman version"
+    timeout_seconds: 5

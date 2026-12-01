@@ -1,0 +1,6 @@
+  ✔ Downloaded 1 file in 10ms
+    ├─ Source:      /etc/passwd · Size: 512 B · Rate: 50.0 KiB/s
+    ├─ Destination: /local/passwd
+    ╰─ SHA256:      abcdef
+
+  ϟ Tip: Default downloads save under .corsac/collection/ for "corsac export"

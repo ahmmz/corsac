@@ -1,0 +1,20 @@
+Collection Session #42 . 192.0.2.10:22
+
+! Collection incomplete
+    '- 1/6 artifacts collected . 1 failed . 1 timed out . 1 skipped . 1 pending . 1 canceled
+
+  User     operator
+  Profile  default
+  Scope    local
+
+Affected Artifacts
+Type     Path / Command  Status    Issue
+File     /failed-a       Failed    Permission denied
+File     /failed-b       Timeout   Deadline exceeded
+Command  failed-c        Canceled  
+
+  1 more artifact not shown (pass --verbose to list all)
+
+> Tip: Inspect or resume this session:
+    $ corsac collect show 42 --verbose
+    $ corsac collect resume 42

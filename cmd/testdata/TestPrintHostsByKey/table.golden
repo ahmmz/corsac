@@ -1,0 +1,24 @@
+Hosts By SSH Key . 6 hosts . 5 SSH keys
+
+k Fingerprint: shared
+  Scope: jump . 1 host
+    '- 192.0.2.1:22 . Unknown Version
+
+k Fingerprint: Unknown (Not Scanned)
+  Scope: local . 1 host
+    '- 192.0.2.2:22 . Unknown Version
+
+k Fingerprint: Unknown (Not Scanned)
+  Scope: local . 1 host
+    '- 192.0.2.4:22 . Unknown Version
+
+k Fingerprint: UNKNOWN_192.0.2.3:22
+  Scope: local . 1 host
+    '- 192.0.2.5:22 . Unknown Version
+
+k Fingerprint: shared
+  Scope: local . 2 hosts
+    |- 192.0.2.1:22 . Unknown Version
+    '- 192.0.2.3:22 . Unknown Version
+
+> Tip: Review valid logins across hosts with "corsac report"

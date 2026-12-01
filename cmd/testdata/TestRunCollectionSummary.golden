@@ -1,0 +1,27 @@
+* Collection running
+  0/0 Artifacts collected | 0 B
+
+  Sessions    11
+  Completed   0
+  Incomplete  0
+  Failed      0
+  Running     11
+
+ID  Host           User  Scope  Profile  Status   Artifacts  Size  Started
+11  192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+10  192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+9   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+8   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+7   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+6   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+5   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+4   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+3   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+2   192.0.2.40:22  root  local  default  Running        0/0   0 B  2026-01-02 03:04:05
+  Showing 10 of 11 sessions (use "corsac collect list --limit 0" to list all)
+
+Host                          Sessions
+192.0.2.40:22 (scope: local)        11
+
+Profile  Sessions
+default        11

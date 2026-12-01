@@ -1,0 +1,11 @@
+Hosts By SSH Key . 2 hosts . 2 SSH keys
+
+k Fingerprint: shared-key
+  Scope: jump . 1 host
+    '- 192.0.2.2:22 (beta) . Ubuntu . Unknown Version
+
+k Fingerprint: shared-key
+  Scope: local . 1 host
+    '- 192.0.2.1:22 (alpha) . Debian . Unknown Version
+
+> Tip: Review valid logins across hosts with "corsac report"

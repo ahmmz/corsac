@@ -1,0 +1,11 @@
+  ✦ Hosts By SSH Key · 2 hosts · 2 SSH keys
+
+  ⚷ Fingerprint: SHA256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    Scope: jump · 1 host
+    ╰─ 192.0.2.1:22 (HostCASE) · Debian · Unknown Version
+
+  ⚷ Fingerprint: SHA256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    Scope: local · 1 host
+    ╰─ 192.0.2.1:22 (HostCASE) · Debian · Unknown Version
+
+  ϟ Tip: Review valid logins across hosts with "corsac report"

@@ -1,0 +1,5 @@
+x Resume failed for session 1 on 127.0.0.1:PORT after DURATION
+    '- Connection refused
+  Output  OUTPUT_DIR
+
+> Tip: Show failed artifacts with "corsac collect show 1 --verbose"

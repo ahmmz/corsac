@@ -1,0 +1,46 @@
+Gather candidate targets passively from local system sources, or use subcommands
+to probe networks and search files.
+
+Run without arguments to read local sources:
+  - Local network interfaces
+  - ARP table
+  - Default gateway
+  - /etc/hosts and /etc/hosts.allow
+  - SSH known_hosts and config files
+  - Firewall rules
+
+Use "corsac discover scan" to probe targets for running SSH services.
+
+Usage:
+  corsac discover [flags]
+  corsac discover [command]
+
+Aliases:
+  discover, dc, d
+
+Examples:
+  corsac discover
+  corsac discover scan 10.42.0.0/24
+  corsac discover grep ./logs
+  corsac discover list
+
+Available Commands:
+  scan         Probe targets for SSH services
+  grep         Discover hosts by searching files or directories
+  list         List discovered hosts
+  delete       Delete discovered hosts
+
+Flags:
+  -h, --help   help for discover
+
+Global Flags:
+  -d, --debug             Show diagnostic details
+  -v, --verbose           Show additional detail
+  -q, --quiet             Show only results and errors
+      --no-color          Disable color
+      --data-dir string   Directory for the database and collected files
+                          (default ".corsac")
+      --concurrency int   Concurrent host operations (default 10)
+
+Help:
+  corsac discover [command] --help

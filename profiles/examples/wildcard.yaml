@@ -1,0 +1,106 @@
+name: wildcard-examples
+description: Quick reference for wildcard pattern syntax
+version: "1.0"
+
+# ============================================================================
+# WILDCARD PATTERN REFERENCE
+# ============================================================================
+#
+# Pattern   | Meaning                    | Example Match
+# ----------|----------------------------|--------------------------------
+# *         | Any string of characters   | /home/* → /home/alice, /home/bob
+# ?         | Any single character       | /var/log/?.log → a.log, b.log
+# [abc]     | Any char in brackets       | /etc/[rs]c.conf → rc.conf, sc.conf
+# [a-z]     | Any char in range          | /log.[0-9] → log.1, log.2
+# [!abc]    | Any char NOT in brackets   | /var/[!l]* → /var/tmp, /var/run
+#
+# ============================================================================
+
+files:
+  # Example 1: All user bash histories
+  - path: /home/*/.bash_history
+    description: "Expands to: /home/alice/.bash_history, /home/bob/.bash_history, ..."
+
+  # Example 2: All config files in /etc
+  - path: /etc/*.conf
+    description: "Expands to: /etc/nginx.conf, /etc/sysctl.conf, ..."
+    required_privilege: sudo
+
+  # Example 3: Rotated log files
+  - path: /var/log/syslog.[0-9]
+    description: "Expands to: /var/log/syslog.1, /var/log/syslog.2, ..."
+    required_privilege: sudo
+
+  # Example 4: Multiple wildcards in path
+  - path: /var/log/*/error.log
+    description: "Expands to: /var/log/nginx/error.log, /var/log/apache2/error.log, ..."
+    required_privilege: sudo
+
+  # Example 5: Character range
+  - path: /etc/rc[0-6].d
+    description: "Expands to: /etc/rc0.d, /etc/rc1.d, ..., /etc/rc6.d"
+    required_privilege: sudo
+
+  # Example 6: Question mark wildcard
+  - path: /var/log/?.log
+    description: "Expands to single-char named logs: /var/log/a.log, /var/log/b.log"
+    required_privilege: sudo
+
+directories:
+  # Example 7: All user SSH directories
+  - path: /home/*/.ssh
+    description: "Expands to: /home/alice/.ssh, /home/bob/.ssh, ..."
+    required_privilege: sudo
+    exclude_patterns:
+      - "known_hosts"
+      - "authorized_keys"
+
+  # Example 8: All application configs in user homes
+  - path: /home/*/.config
+    description: "Expands to all user .config directories"
+    compressed: true
+    max_size_mb: 100
+
+  # Example 9: All opt application configs
+  - path: /opt/*/config
+    description: "Expands to: /opt/app1/config, /opt/app2/config, ..."
+    required_privilege: sudo
+    compressed: true
+
+  # Example 10: Range-based directory matching
+  - path: /srv/www[0-9]
+    description: "Expands to: /srv/www0, /srv/www1, ..., /srv/www9"
+    required_privilege: sudo
+    max_size_mb: 200
+
+# ============================================================================
+# IMPORTANT NOTES
+# ============================================================================
+#
+# 1. Path Preservation: All expanded paths preserve full directory structure
+#    /home/alice/.bash_history → files/home/alice/.bash_history
+#    /home/bob/.bash_history   → files/home/bob/.bash_history
+#    (No overwrites!)
+#
+# 2. No Matches: If pattern doesn't match anything, silently skipped (no error)
+#
+# 3. Privilege Required: Add required_privilege if paths need sudo/root
+#    - Pattern expansion runs with user's current privilege
+#    - May fail silently if insufficient privilege
+#
+# 4. Performance: Each wildcard pattern = 1 remote command (5sec timeout)
+#    - Minimal overhead for path expansion
+#    - Each expanded path processed individually
+#
+# 5. Compressed Transfers: Combine wildcards + compressed for best performance
+#    directories:
+#      - path: /home/*/.config
+#        compressed: true  # Fast transfer of many small files
+#
+# 6. Exclude Patterns: Only work with non-compressed directory transfers
+#    directories:
+#      - path: /home/*/.ssh
+#        compressed: false  # Must be false to use exclude_patterns
+#        exclude_patterns: ["*.pub"]
+#
+# ============================================================================

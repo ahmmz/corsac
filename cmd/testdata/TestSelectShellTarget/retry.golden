@@ -1,0 +1,7 @@
+Available Shell Targets (2)
+#  Address        User   Access             Privilege  Type      Scope
+1  192.0.2.10:22  root   Command Execution  No Sudo    password  local
+2  192.0.2.11:22  admin  Command Execution  No Sudo    key       local
+Select Target (1-2): ! Enter a number between 1 and 2
+Select Target (1-2): ! Enter a number between 1 and 2
+Select Target (1-2): 

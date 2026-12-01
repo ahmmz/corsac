@@ -1,0 +1,6 @@
+Collection Sessions
+  * Filter: host="192.0.2.99:22"
+
+. No collection sessions match these filters
+
+> Tip: Adjust --host or --proxy-scope to find other sessions

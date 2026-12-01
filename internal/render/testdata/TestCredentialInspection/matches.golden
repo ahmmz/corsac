@@ -1,0 +1,9 @@
+  ✦ Credential Inspection · 2 found
+
+  ⚷ /evidence/keys/operator-key · ED25519
+    ╰─ Fingerprint: SHA256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+  ⚲ /other/credentials
+    ╰─ User: OpsUSER · Type: Password
+
+  ϟ Tip: Show full public keys with --verbose or --json

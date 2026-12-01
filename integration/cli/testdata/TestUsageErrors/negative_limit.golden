@@ -1,0 +1,2 @@
+x The --limit value cannot be negative
+> Use --limit 0 to show all results

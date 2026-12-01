@@ -1,0 +1,104 @@
+name: Bug report
+description: Report incorrect or unexpected behavior in Corsac.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report.
+
+        **Before you start:** keep real target data out of this issue. Do not
+        paste real hostnames, IP addresses, usernames, passwords, or private
+        keys. Reproduce the problem against a lab host or replace real values
+        with documentation addresses such as `203.0.113.10`.
+
+        If this report describes a security vulnerability, stop and use
+        [GitHub Security Advisories](https://github.com/ahmmz/corsac/security/advisories/new)
+        instead of a public issue.
+
+  - type: input
+    id: version
+    attributes:
+      label: Corsac version
+      description: Output of `corsac version -v`.
+      placeholder: "Corsac 0.1.0 | Commit abc1234 | Built 2026-01-15"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Go version
+      placeholder: "macOS 15.1 arm64, go1.27.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      description: Which part of Corsac does this involve?
+      options:
+        - Discovery (corsac discover)
+        - Credentials (corsac credential)
+        - Spraying (corsac spray)
+        - Pivoting (--proxy / scopes)
+        - Shells and file transfers (corsac shell / upload / download)
+        - Evidence collection (corsac collect)
+        - Reports and exports (corsac report / export)
+        - Database / storage
+        - CLI / configuration
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and flags
+      description: >
+        The corsac command line that triggers the problem, with any real
+        host, username, or path replaced by a placeholder.
+      placeholder: |
+        corsac discover scan 203.0.113.0/24 --ports 22
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happened instead. Include the exact error message if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: >
+        Output from `--verbose` or `--debug`, with real hosts, users, and
+        secrets replaced or removed. This field is formatted as a code block
+        automatically.
+      render: shell
+
+  - type: checkboxes
+    id: data-hygiene
+    attributes:
+      label: Confirm before submitting
+      options:
+        - label: >
+            This report does not contain real target addresses, credentials,
+            private keys, or personal information.
+          required: true
+        - label: I searched open issues and did not find a duplicate.
+          required: true

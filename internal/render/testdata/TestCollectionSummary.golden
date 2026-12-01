@@ -1,0 +1,33 @@
+  ✦ Collection Summary
+
+  ▲ Collection incomplete
+  • 1/2 Artifacts collected ❘ 0 B ❘ 1 Incomplete artifact
+
+  ▸ Sessions    1
+    Completed   0
+    Incomplete  1
+    Failed      0
+
+  ✦ Recent Sessions
+
+  ▸ ID         42
+    Host       192.0.2.10:22
+    User       operator
+    Scope      local
+    Profile    default
+    Status     Incomplete
+    Artifacts  1/2
+    Size       0 B
+    Started    not recorded
+
+  ✦ Sessions By Host
+
+  Host                         │ Sessions
+  ─────────────────────────────┼─────────
+  192.0.2.10:22 (scope: local) │        1
+
+  ✦ Sessions By Profile
+
+  Profile │ Sessions
+  ────────┼─────────
+  default │        1

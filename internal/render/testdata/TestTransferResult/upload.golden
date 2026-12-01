@@ -1,0 +1,6 @@
+  ✔ Uploaded 1 file in <1ms
+    ├─ Source: /local/file · Size: 262 B
+    ├─ Remote: /tmp/file
+    ╰─ SHA256: 78e8d29b5509d1919e19ae9ee609a4531b223624d4a055b3e3d274108c111f3c
+
+  ϟ Tip: Stage reusable tools in .corsac/upload/ to upload by filename

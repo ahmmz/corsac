@@ -1,0 +1,7 @@
+v Profile is valid
+  Name         test
+  Files        1
+  Directories  0
+  Commands     0
+
+> Tip: Save under .corsac/profiles/ and run "corsac collect --profile test"

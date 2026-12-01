@@ -1,0 +1,63 @@
+{
+  "discovered_hosts": [
+    {
+      "Address": "192.0.2.10:22",
+      "ProxyScope": "local",
+      "Version": "OpenSSH",
+      "Fingerprint": "key",
+      "Hostname": "",
+      "OSRelease": "",
+      "SeenFirst": "2026-01-02 03:04:05",
+      "SeenLast": "2026-01-02 03:04:05",
+      "IsHoneypot": false,
+      "DiscoverySources": ""
+    }
+  ],
+  "discovered_host_count": 1,
+  "shared_host_keys": {},
+  "shared_host_key_count": 0,
+  "valid_credential_count": 2,
+  "hosts_with_valid_credentials_count": 1,
+  "valid_credentials": [
+    {
+      "User": "operator",
+      "CredType": "password",
+      "Result": "exec",
+      "LastTested": "2026-01-02 03:04:05",
+      "IsRoot": false,
+      "HasSudo": false,
+      "SudoNoPass": false,
+      "Address": "192.0.2.10:22",
+      "ProxyScope": "local",
+      "Version": "OpenSSH",
+      "Fingerprint": "key",
+      "Hostname": "",
+      "OSRelease": "",
+      "SeenFirst": "2026-01-02 03:04:05",
+      "SeenLast": "2026-01-02 03:04:05",
+      "IsHoneypot": false,
+      "DiscoverySources": "",
+      "Secret": "[REDACTED]"
+    },
+    {
+      "User": "restricted",
+      "CredType": "key",
+      "Result": "tunnel",
+      "LastTested": "2026-01-02 03:04:05",
+      "IsRoot": false,
+      "HasSudo": false,
+      "SudoNoPass": false,
+      "Address": "192.0.2.10:22",
+      "ProxyScope": "local",
+      "Version": "OpenSSH",
+      "Fingerprint": "key",
+      "Hostname": "",
+      "OSRelease": "",
+      "SeenFirst": "2026-01-02 03:04:05",
+      "SeenLast": "2026-01-02 03:04:05",
+      "IsHoneypot": false,
+      "DiscoverySources": "",
+      "Secret": "[SSH_KEY]"
+    }
+  ]
+}

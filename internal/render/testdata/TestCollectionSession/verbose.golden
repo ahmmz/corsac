@@ -1,0 +1,17 @@
+  ✦ Collection Session #42 · 192.0.2.10:22
+
+  ▲ Collection incomplete
+    ╰─ 1/2 artifacts collected · 0 B · 1 failed
+
+  ▸ User     operator
+    Profile  default
+    Scope    local
+
+  ✦ Session Artifacts · 1/2 collected
+
+  Type │ Path / Command │ Status  │ Size │ Error            
+  ─────┼────────────────┼─────────┼──────┼──────────────────
+  File │ /etc/hosts     │ Success │    - │                  
+  File │ /etc/shadow    │ Failed  │    - │ Permission denied
+
+  ϟ Tip: Resume this session with "corsac collect resume 42"

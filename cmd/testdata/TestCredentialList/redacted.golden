@@ -1,0 +1,5 @@
+Stored Credentials (1)
+ID  User  Type      Source  Credential
+1   root  Password          [REDACTED]
+
+> Tip: Test these credentials with "corsac spray" or reveal passwords with --include-secrets

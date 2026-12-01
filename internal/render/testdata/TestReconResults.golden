@@ -1,0 +1,6 @@
+  ✧ Network Interface: eth0 (1 target)
+    ╰─ 192.0.2.0/24
+
+  ✧ Network Interface: eth1 (1 target)
+    ╰─ 198.51.100.10 (CIDR: 198.51.100.0/24)
+

@@ -1,0 +1,17 @@
+  ✦ Credential Inspection · 1 found · 6 issues
+
+  ▸ Source       /keys/id_ed25519
+    Credential   SSH Key
+    Encrypted    No
+    Key Type     ED25519
+    Fingerprint  SHA256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+  ▲ Source Directory: /keys
+  ▲ Skipped bad-a: invalid key
+  ▲ Skipped bad-b: invalid key
+  ▲ Skipped bad-c: invalid key
+  ▲ Skipped bad-d: invalid key
+  ▲ Skipped bad-e: invalid key
+  ▲ 1 issue omitted (use --verbose to show all)
+
+  ϟ Tip: Show full public keys with --verbose or --json

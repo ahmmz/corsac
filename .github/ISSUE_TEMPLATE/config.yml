@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ahmmz/corsac/security/advisories/new
+    about: >
+      Do not open a public issue for an undisclosed vulnerability. Use a
+      private security advisory instead, as described in SECURITY.md.
+  - name: Contributing guide
+    url: https://github.com/ahmmz/corsac/blob/main/CONTRIBUTING.md
+    about: Read this before you open a pull request or start a large change.

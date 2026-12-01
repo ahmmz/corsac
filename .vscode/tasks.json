@@ -1,0 +1,291 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Regenerate reference docs",
+      "type": "process",
+      "icon": {
+        "id": "book"
+      },
+      "detail": "Regenerate docs/cli-reference.md and docs/configuration-reference.md (make docs).",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "args": [
+        "run",
+        "./internal/docgen"
+      ]
+    },
+    {
+      "label": "Update golden snapshots",
+      "type": "process",
+      "icon": {
+        "id": "sync"
+      },
+      "detail": "Rewrite testdata/*.golden in cmd, internal/render and integration/cli (make golden); review the diff before committing.",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "args": [
+        "test",
+        "-count=1",
+        "./cmd",
+        "./internal/render",
+        "./integration/cli",
+        "-update"
+      ]
+    },
+    {
+      "label": "CI: Check gofmt",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Report formatting diffs, fail if the formatter fails or changes are needed.",
+      "command": "bash",
+      "problemMatcher": [],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "-euo",
+        "pipefail",
+        "-c",
+        "diff=$(gofmt -d .); if [ -n \"$diff\" ]; then printf '%s\\n' \"$diff\"; exit 1; fi"
+      ]
+    },
+    {
+      "label": "CI: Check goimports",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Report import/formatting diffs; fail if the formatter fails or changes are needed.",
+      "command": "bash",
+      "problemMatcher": [],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "-euo",
+        "pipefail",
+        "-c",
+        "diff=$(go run golang.org/x/tools/cmd/goimports@v0.49.0 -d .); if [ -n \"$diff\" ]; then printf '%s\\n' \"$diff\"; exit 1; fi"
+      ]
+    },
+    {
+      "label": "CI: Run go vet",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Run go vet",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "vet",
+        "./..."
+      ]
+    },
+    {
+      "label": "CI: Check generated documentation",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Check generated documentation",
+      "command": "bash",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "-euo",
+        "pipefail",
+        "-c",
+        "go run ./internal/docgen; git diff --exit-code -- docs/cli-reference.md docs/configuration-reference.md"
+      ]
+    },
+    {
+      "label": "CI: Run golangci-lint",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Requires golangci-lint v2.14.0 on PATH to match CI.",
+      "command": "golangci-lint",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "run",
+        "./..."
+      ]
+    },
+    {
+      "label": "CI: Run tests",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Run tests",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "args": [
+        "test",
+        "./..."
+      ]
+    },
+    {
+      "label": "CI: Run race tests",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Requires CGO enabled and a C compiler.",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "test",
+        "-race",
+        "-short",
+        "./..."
+      ]
+    },
+    {
+      "label": "CI: Run target parser fuzz test",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Run target parser fuzz test",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "test",
+        "./internal/target",
+        "-run",
+        "^$",
+        "-fuzz",
+        "^FuzzWalkHostsBounded$",
+        "-fuzztime",
+        "20s"
+      ]
+    },
+    {
+      "label": "CI: Run govulncheck",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Local equivalent of the govulncheck action; requires govulncheck on PATH.",
+      "command": "govulncheck",
+      "problemMatcher": [],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "./..."
+      ]
+    },
+    {
+      "label": "CI: Run Gitleaks",
+      "type": "process",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Scan all local Git history; requires Gitleaks on PATH and a complete clone for full coverage.",
+      "command": "gitleaks",
+      "problemMatcher": [],
+      "group": {
+        "kind": "test"
+      },
+      "args": [
+        "detect",
+        "--source",
+        ".",
+        "--log-opts=--all",
+        "--redact",
+        "--verbose"
+      ]
+    },
+    {
+      "label": "Run all CI checks",
+      "icon": {
+        "id": "beaker"
+      },
+      "detail": "Run local equivalents of GitHub CI checks in order",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CI: Check gofmt",
+        "CI: Check goimports",
+        "CI: Run go vet",
+        "CI: Check generated documentation",
+        "CI: Run golangci-lint",
+        "CI: Run tests",
+        "CI: Run race tests",
+        "CI: Run target parser fuzz test",
+        "CI: Run govulncheck",
+        "CI: Run Gitleaks"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test"
+      }
+    },
+    {
+      "label": "Build Corsac",
+      "type": "process",
+      "icon": {
+        "id": "symbol-constructor"
+      },
+      "detail": "Build ./corsac natively for the host OS.",
+      "command": "go",
+      "problemMatcher": [
+        "$go"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "args": [
+        "build",
+        "-v",
+        "-o",
+        "${workspaceFolder}/corsac",
+        "."
+      ]
+    }
+  ]
+}

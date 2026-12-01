@@ -1,0 +1,20 @@
+[
+  {
+    "scope": "local",
+    "fingerprint": "key",
+    "hosts": [
+      {
+        "Address": "192.0.2.10:22",
+        "ProxyScope": "local",
+        "Version": "OpenSSH",
+        "Fingerprint": "key",
+        "Hostname": "",
+        "OSRelease": "",
+        "SeenFirst": "2026-01-02 03:04:05",
+        "SeenLast": "2026-01-02 03:04:05",
+        "IsHoneypot": false,
+        "DiscoverySources": ""
+      }
+    ]
+  }
+]

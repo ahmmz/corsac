@@ -1,0 +1,140 @@
+# Web Server Collection Profile
+# Copy to .corsac/profiles/ to use
+
+name: "web-server"
+description: "Web server logs and configurations"
+version: "1.0"
+
+# Web server configuration files
+files:
+  # Nginx
+  - path: "/etc/nginx/nginx.conf"
+    description: "Nginx main configuration"
+    max_size_mb: 5
+
+  - path: "/etc/nginx/conf.d/default.conf"
+    description: "Nginx default site config"
+    max_size_mb: 1
+
+  # Apache
+  - path: "/etc/apache2/apache2.conf"
+    description: "Apache main configuration"
+    max_size_mb: 5
+
+  - path: "/etc/httpd/conf/httpd.conf"
+    description: "Apache/RHEL main configuration"
+    max_size_mb: 5
+
+  # Web application files
+  - path: "/var/www/html/.htaccess"
+    description: "Apache htaccess file"
+    max_size_mb: 1
+
+  - path: "/var/www/html/.env"
+    description: "Application .env file"
+    max_size_mb: 1
+
+  - path: "/var/www/html/wp-config.php"
+    description: "WordPress configuration"
+    max_size_mb: 1
+
+  - path: "/var/www/html/config.php"
+    description: "Generic PHP config"
+    max_size_mb: 1
+
+  - path: "/var/www/html/.git/config"
+    description: "Git repository config"
+    max_size_mb: 1
+
+# Configuration directories
+directories:
+  # Nginx
+  - path: "/etc/nginx/sites-enabled"
+    description: "Nginx enabled sites"
+    max_size_mb: 10
+    exclude_patterns:
+      - "*.log"
+
+  - path: "/etc/nginx/sites-available"
+    description: "Nginx available sites"
+    max_size_mb: 10
+  # Apache
+  - path: "/etc/apache2/sites-enabled"
+    description: "Apache enabled sites"
+    max_size_mb: 10
+  - path: "/etc/httpd/conf.d"
+    description: "Apache/RHEL config directory"
+    max_size_mb: 10
+  # Logs (limited size)
+  - path: "/var/log/nginx"
+    description: "Nginx logs"
+    max_size_mb: 50
+    exclude_patterns:
+      - "*.gz"
+      - "*.1"
+      - "*.2"
+
+  - path: "/var/log/apache2"
+    description: "Apache logs"
+    max_size_mb: 50
+    exclude_patterns:
+      - "*.gz"
+      - "*.1"
+      - "*.2"
+
+  - path: "/var/log/httpd"
+    description: "Apache/RHEL logs"
+    max_size_mb: 50
+    exclude_patterns:
+      - "*.gz"
+      - "*.1"
+      - "*.2"
+
+# Web server commands
+commands:
+  - name: "web_processes"
+    command: "ps aux | grep -E '(nginx|apache|httpd|php-fpm)' | grep -v grep"
+    description: "Web server processes"
+    timeout_seconds: 5
+
+  - name: "web_ports"
+    command: "ss -tulpn | grep -E ':(80|443|8080|8443|8000)'"
+    description: "Web server listening ports"
+    timeout_seconds: 5
+
+  - name: "nginx_version"
+    command: "nginx -v 2>&1"
+    description: "Nginx version"
+    timeout_seconds: 3
+  - name: "apache_version"
+    command: "apache2 -v 2>&1 || httpd -v 2>&1"
+    description: "Apache version"
+    timeout_seconds: 3
+  - name: "php_version"
+    command: "php -v 2>&1"
+    description: "PHP version"
+    timeout_seconds: 3
+  - name: "web_root_listing"
+    command: "ls -la /var/www/html/ 2>/dev/null"
+    description: "Web root directory listing"
+    timeout_seconds: 5
+  - name: "nginx_config_test"
+    command: "nginx -t 2>&1"
+    description: "Nginx configuration validation"
+    timeout_seconds: 5
+  - name: "apache_config_test"
+    command: "apache2ctl -t 2>&1 || apachectl -t 2>&1"
+    description: "Apache configuration validation"
+    timeout_seconds: 5
+  - name: "find_web_configs"
+    command: "find /var/www /usr/share/nginx -name '*.conf' -o -name 'config.php' -o -name '.env' 2>/dev/null | head -50"
+    description: "Web application config paths"
+    timeout_seconds: 30
+  - name: "ssl_certificates"
+    command: "find /etc/ssl /etc/nginx /etc/apache2 -name '*.crt' -o -name '*.pem' -o -name '*.key' 2>/dev/null | head -20"
+    description: "SSL certificate and key paths"
+    timeout_seconds: 30
+  - name: "check_wordpress"
+    command: "test -f /var/www/html/wp-config.php && echo 'WordPress detected' || echo 'Not WordPress'"
+    description: "WordPress installation check"
+    timeout_seconds: 3

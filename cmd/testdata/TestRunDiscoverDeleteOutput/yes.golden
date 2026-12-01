@@ -1,0 +1,10 @@
+Hosts To Delete (2)
+
+  192.0.2.40:22 . Scope: local
+    |- Hostname: web01 . OS: Debian 12
+    |- Banner: OpenSSH_9.8 . Seen: 2026-01-02 03:04:05
+    '- Fingerprint: SHA256:a
+
+  192.0.2.40:2222 . Scope: local
+    '- Seen: 2026-01-02 03:04:05
+v Deleted 2 hosts

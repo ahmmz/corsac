@@ -1,0 +1,12 @@
+# Gitleaks configuration for Corsac.
+
+# Start from the built-in default rules, then add the allowlist below.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore test fixtures and sample credentials"
+paths = [
+  '''internal/testfixture/''',
+  '''.*_test\.go$''',
+]

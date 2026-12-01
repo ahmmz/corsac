@@ -1,0 +1,4 @@
+  ✔ Found 2 SSH services
+    ╰─ 3 scanned · 2 added · 1 unreachable · 3 in scope
+
+  ϟ Tip: Test stored credentials with "corsac spray"

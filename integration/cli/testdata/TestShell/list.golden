@@ -1,0 +1,6 @@
+Available Shell Targets (2)
+#  Address        User        Access             Privilege    Type      Scope
+1  192.0.2.10:22  operator    Command Execution  No Sudo      password  local
+2  192.0.2.10:22  restricted  Port Forwarding    Not Checked  key       local
+
+> Tip: Connect to a host with "corsac shell <host>"

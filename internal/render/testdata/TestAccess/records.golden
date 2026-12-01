@@ -1,0 +1,11 @@
+  ✦ Valid Access · 2 logins · 2 hosts
+
+  ◎ Target #1 · 192.0.2.10:22 · Scope: local
+    ├─ User: operator · Command Execution · Password · Sudo NOPASSWD
+    ╰─ Hostname: node01
+
+  ◎ Target #2 · 192.0.2.11:22
+    ├─ User: root · Command Execution · SSH Key · Root
+    ╰─ Scope: local
+
+  ϟ Tip: Open a shell with "corsac shell" or collect with "corsac collect"

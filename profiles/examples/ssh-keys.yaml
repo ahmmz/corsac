@@ -1,0 +1,101 @@
+# SSH Keys Collection Profile
+# Copy to .corsac/profiles/ to use
+
+name: "ssh-keys"
+description: "SSH keys, client/server configs, and agent identities"
+version: "1.0"
+
+# Target all SSH key formats
+files:
+  - path: "~/.ssh/id_rsa"
+    description: "RSA private key"
+    max_size_mb: 5
+
+  - path: "~/.ssh/id_rsa.pub"
+    description: "RSA public key"
+    max_size_mb: 1
+
+  - path: "~/.ssh/id_ed25519"
+    description: "Ed25519 private key"
+    max_size_mb: 1
+
+  - path: "~/.ssh/id_ed25519.pub"
+    description: "Ed25519 public key"
+    max_size_mb: 1
+
+  - path: "~/.ssh/id_ecdsa"
+    description: "ECDSA private key"
+    max_size_mb: 1
+
+  - path: "~/.ssh/id_ecdsa.pub"
+    description: "ECDSA public key"
+    max_size_mb: 1
+
+  - path: "~/.ssh/id_dsa"
+    description: "DSA private key (legacy)"
+    max_size_mb: 1
+
+  - path: "~/.ssh/id_dsa.pub"
+    description: "DSA public key (legacy)"
+    max_size_mb: 1
+
+  - path: "~/.ssh/*.pem"
+    description: "PEM format keys"
+    max_size_mb: 5
+
+  - path: "~/.ssh/config"
+    description: "SSH client configuration"
+    max_size_mb: 1
+
+  - path: "~/.ssh/authorized_keys"
+    description: "Authorized keys for this account"
+    max_size_mb: 1
+
+  - path: "/etc/ssh/sshd_config"
+    description: "SSH server configuration"
+    max_size_mb: 1
+
+  - path: "/etc/ssh/ssh_config"
+    description: "System-wide SSH client config"
+    max_size_mb: 1
+
+# Download entire SSH directory
+directories:
+  - path: "~/.ssh"
+    description: "Entire SSH directory"
+    max_size_mb: 50
+    exclude_patterns:
+      - "known_hosts"
+      - "known_hosts.old"
+      - "*.log"
+
+# SSH-related commands
+commands:
+  - name: "ssh_known_hosts"
+    command: "cat ~/.ssh/known_hosts 2>/dev/null"
+    description: "Previously connected hosts"
+    timeout_seconds: 5
+  - name: "ssh_agent_keys"
+    command: "ssh-add -l 2>/dev/null"
+    description: "Keys loaded in SSH agent"
+    timeout_seconds: 5
+  - name: "ssh_agent_fingerprints"
+    command: "ssh-add -L 2>/dev/null"
+    description: "Public keys in SSH agent"
+    timeout_seconds: 5
+  - name: "list_ssh_keys"
+    command: "find ~/.ssh -type f -name 'id_*' ! -name '*.pub' 2>/dev/null"
+    description: "Private key paths in ~/.ssh"
+    timeout_seconds: 10
+  - name: "ssh_authorized_keys_all_users"
+    command: "find /home -name authorized_keys 2>/dev/null"
+    description: "Authorized keys paths under /home"
+    timeout_seconds: 30
+  - name: "ssh_config_test"
+    command: "ssh -G localhost 2>/dev/null | head -20"
+    description: "Resolved SSH client configuration"
+    timeout_seconds: 5
+  - name: "check_ssh_permissions"
+    command: "ls -la ~/.ssh/ 2>/dev/null"
+    description: "SSH directory permissions"
+    timeout_seconds: 5

@@ -1,0 +1,19 @@
+  ▲ Collection canceled after 3s
+    ╰─ 1/5 hosts completed · 20 files · 6 commands · 2.5 KiB
+       3 skipped artifacts · 1 incomplete · 1 failed · 1 canceled
+       1 not started
+
+  Host          │ Session │ Status     │ Issue              
+  ──────────────┼─────────┼────────────┼────────────────────
+  192.0.2.10:22 │      41 │ Completed  │ -                  
+  192.0.2.11:22 │      42 │ Incomplete │ 2 failed artifacts 
+  192.0.2.12:22 │      43 │ Failed     │ Connection refused 
+  192.0.2.13:22 │      44 │ Canceled   │ Collection canceled
+
+  ϟ Tip: Inspect or resume incomplete sessions:
+    › corsac collect show 42 --verbose
+    › corsac collect resume 42
+    › corsac collect show 43 --verbose
+    › corsac collect resume 43
+    › corsac collect show 44 --verbose
+    › corsac collect resume 44

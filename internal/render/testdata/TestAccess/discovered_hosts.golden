@@ -1,0 +1,9 @@
+  ✦ Valid Access · 3 logins · 1/2 hosts · 2 scopes
+
+  Host          │ User     │ Access            │ Privilege │ Type     │ Scope
+  ──────────────┼──────────┼───────────────────┼───────────┼──────────┼──────
+  192.0.2.11:22 │ operator │ Command Execution │ No Sudo   │ Password │ local
+  192.0.2.11:22 │ operator │ Command Execution │ No Sudo   │ Password │ jump 
+  192.0.2.99:22 │ operator │ Command Execution │ No Sudo   │ Password │ local
+
+  ϟ Tip: Open a shell with "corsac shell" or collect with "corsac collect"

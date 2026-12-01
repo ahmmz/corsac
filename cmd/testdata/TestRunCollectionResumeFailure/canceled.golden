@@ -1,0 +1,3 @@
+! Resume canceled for session 1 on 127.0.0.1:PORT after DURATION
+
+> Tip: Show failed artifacts with "corsac collect show 1 --verbose"

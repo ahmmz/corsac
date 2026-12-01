@@ -1,0 +1,6 @@
+Available Shell Targets
+  * Filter: proxy="missing.example:22"
+
+. No shell targets match these filters
+
+> Tip: Adjust --proxy or run "corsac shell --list" to review all saved access
