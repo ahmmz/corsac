@@ -14,9 +14,10 @@ import (
 // only after the complete content has been flushed successfully.
 type AtomicFile struct {
 	*os.File
-	tempPath  string
-	finalPath string
-	committed bool
+	rootPrefix string
+	tempPath   string
+	finalPath  string
+	committed  bool
 }
 
 // Abort closes and removes an incomplete output file.
@@ -25,7 +26,9 @@ func (file *AtomicFile) Abort() {
 		return
 	}
 	_ = file.Close()
-	_ = os.Remove(file.tempPath)
+	if file.rootPrefix != "" && strings.HasPrefix(file.tempPath, file.rootPrefix) {
+		_ = os.Remove(file.tempPath)
+	}
 }
 
 // Commit flushes the complete file and atomically replaces the destination.
@@ -36,6 +39,10 @@ func (file *AtomicFile) Commit() error {
 	}
 	if file.committed {
 		return fmt.Errorf("atomic file is already committed")
+	}
+	if file.rootPrefix == "" || !strings.HasPrefix(file.tempPath, file.rootPrefix) || !strings.HasPrefix(file.finalPath, file.rootPrefix) {
+		file.Abort()
+		return fmt.Errorf("atomic output escapes root")
 	}
 	if err := file.Sync(); err != nil {
 		file.Abort()
@@ -93,12 +100,15 @@ func CreateAtomicFileWithinRoot(root, target string, mode os.FileMode) (*AtomicF
 	if err != nil {
 		return nil, fmt.Errorf("create temporary output: %w", err)
 	}
+	tempPath := temporary.Name()
 	if err := temporary.Chmod(mode); err != nil {
 		_ = temporary.Close()
-		_ = os.Remove(temporary.Name())
+		if strings.HasPrefix(tempPath, rootPrefix) {
+			_ = os.Remove(tempPath)
+		}
 		return nil, fmt.Errorf("set temporary output mode: %w", err)
 	}
-	return &AtomicFile{File: temporary, tempPath: temporary.Name(), finalPath: finalPath}, nil
+	return &AtomicFile{File: temporary, rootPrefix: rootPrefix, tempPath: tempPath, finalPath: finalPath}, nil
 }
 
 func createDirectoriesWithoutSymlinks(root, directory string) error {
