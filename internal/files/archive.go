@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/rs/zerolog/log"
 )
@@ -90,9 +91,14 @@ func WriteTarGz(writer io.Writer, sourceDir string, compressionLevel int, exclud
 }
 
 func ExtractTarGzFromReader(reader io.Reader, destDir string, maxExtractBytes int64, maxFiles int) error {
-	if err := os.MkdirAll(destDir, 0700); err != nil {
+	absDestDir, err := filepath.Abs(destDir)
+	if err != nil {
+		return fmt.Errorf("failed to resolve destination directory: %w", err)
+	}
+	if err := os.MkdirAll(absDestDir, 0700); err != nil {
 		return fmt.Errorf("failed to create destination directory: %w", err)
 	}
+	destPrefix := dirPrefix(absDestDir)
 	gzipReader, err := gzip.NewReader(reader)
 	if err != nil {
 		return fmt.Errorf("failed to create gzip reader: %w", err)
@@ -115,14 +121,17 @@ func ExtractTarGzFromReader(reader io.Reader, destDir string, maxExtractBytes in
 		if header.Name == "." || header.Name == "./" {
 			continue
 		}
-		destPath, err := JoinWithinRoot(destDir, header.Name)
+		destPath, err := JoinWithinRoot(absDestDir, header.Name)
 		if err != nil {
 			return fmt.Errorf("illegal archive path %q: %w", header.Name, err)
+		}
+		if !strings.HasPrefix(destPath, destPrefix) {
+			return fmt.Errorf("illegal archive path %q: path escapes destination", header.Name)
 		}
 
 		switch header.Typeflag {
 		case tar.TypeDir:
-			if err := createDirectoriesWithoutSymlinks(destDir, destPath); err != nil {
+			if err := createDirectoriesWithoutSymlinks(absDestDir, destPath); err != nil {
 				return fmt.Errorf("failed to create directory: %w", err)
 			}
 
@@ -137,7 +146,7 @@ func ExtractTarGzFromReader(reader io.Reader, destDir string, maxExtractBytes in
 				return fmt.Errorf("illegal archive mode for %q: %d", header.Name, header.Mode)
 			}
 			fileMode := os.FileMode(header.Mode)
-			outFile, err := CreateAtomicFileWithinRoot(destDir, destPath, fileMode.Perm())
+			outFile, err := CreateAtomicFileWithinRoot(absDestDir, destPath, fileMode.Perm())
 			if err != nil {
 				return fmt.Errorf("failed to create file: %w", err)
 			}

@@ -77,11 +77,19 @@ func CreateAtomicFileWithinRoot(root, target string, mode os.FileMode) (*AtomicF
 		return nil, fmt.Errorf("resolve output root links: %w", err)
 	}
 	finalPath := filepath.Join(canonicalRoot, relative)
-	if err := createDirectoriesWithoutSymlinks(canonicalRoot, filepath.Dir(finalPath)); err != nil {
+	rootPrefix := dirPrefix(canonicalRoot)
+	if !strings.HasPrefix(finalPath, rootPrefix) {
+		return nil, fmt.Errorf("output path %q is not a file below root %q", target, root)
+	}
+	parentDir := filepath.Dir(finalPath)
+	if parentDir != canonicalRoot && !strings.HasPrefix(parentDir, rootPrefix) {
+		return nil, fmt.Errorf("output path %q is not a file below root %q", target, root)
+	}
+	if err := createDirectoriesWithoutSymlinks(canonicalRoot, parentDir); err != nil {
 		return nil, err
 	}
 
-	temporary, err := os.CreateTemp(filepath.Dir(finalPath), ".corsac-part-*")
+	temporary, err := os.CreateTemp(parentDir, ".corsac-part-*")
 	if err != nil {
 		return nil, fmt.Errorf("create temporary output: %w", err)
 	}
@@ -104,6 +112,10 @@ func createDirectoriesWithoutSymlinks(root, directory string) error {
 	}
 	root = absRoot
 	directory = absDirectory
+	rootPrefix := dirPrefix(root)
+	if directory != root && !strings.HasPrefix(directory, rootPrefix) {
+		return fmt.Errorf("directory %q escapes output root %q", directory, root)
+	}
 	relative, err := filepath.Rel(root, directory)
 	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) || filepath.IsAbs(relative) {
 		return fmt.Errorf("directory %q escapes output root %q", directory, root)
@@ -114,6 +126,9 @@ func createDirectoriesWithoutSymlinks(root, directory string) error {
 			continue
 		}
 		current = filepath.Join(current, component)
+		if !strings.HasPrefix(current, rootPrefix) {
+			return fmt.Errorf("directory %q escapes output root %q", current, root)
+		}
 		info, statErr := os.Lstat(current)
 		if os.IsNotExist(statErr) {
 			if err := os.Mkdir(current, 0700); err != nil && !os.IsExist(err) {
@@ -170,6 +185,9 @@ func JoinWithinRoot(root, relative string) (string, error) {
 		return "", fmt.Errorf("resolve output root: %w", err)
 	}
 	candidate := filepath.Join(absRoot, filepath.FromSlash(cleaned))
+	if !strings.HasPrefix(candidate, dirPrefix(absRoot)) {
+		return "", fmt.Errorf("path escapes output root: %q", relative)
+	}
 	rel, err := filepath.Rel(absRoot, candidate)
 	if err != nil {
 		return "", fmt.Errorf("verify output path: %w", err)
@@ -179,6 +197,14 @@ func JoinWithinRoot(root, relative string) (string, error) {
 	}
 
 	return candidate, nil
+}
+
+func dirPrefix(dir string) string {
+	clean := filepath.Clean(dir)
+	if strings.HasSuffix(clean, string(filepath.Separator)) {
+		return clean
+	}
+	return clean + string(filepath.Separator)
 }
 
 // LocalPathForRemote maps an absolute or relative remote path below a local
