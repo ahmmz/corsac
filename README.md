@@ -16,7 +16,7 @@
 
 <br>
 
-Corsac is a command-line SSH tool for red teams and penetration testers. It finds SSH servers, tests credentials across hosts, pivots through compromised servers into internal networks, and collects files and command output.
+Corsac is a stateful SSH spraying and post-exploitation CLI for red teams and penetration testers. It scans and fingerprints SSH hosts, sprays passwords and private keys, pivots through compromised jump hosts into internal networks, and pulls files and command output.
 
 All state lives in a local SQLite database inside `.corsac/`, so interrupted scans, sprays, and collection runs pick up where they left off instead of retesting hosts.
 
