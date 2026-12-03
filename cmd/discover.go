@@ -339,7 +339,7 @@ func addDiscoveryScanFlags(cmd *cobra.Command) {
 	cmd.Flags().IntVar(&discoverMaxRate, "max-rate", 0, "Maximum connections per second (0 is unlimited)")
 	cmd.Flags().IntVar(&discoverMaxTargets, "max-targets", target.DefaultMaxEnumeratedHosts, "Maximum number of unique hosts expanded from target patterns")
 	cmd.Flags().BoolVar(&discoverRandomize, "randomize", true, "Randomize host discovery order")
-	cmd.Flags().BoolVar(&discoverThrottle, "throttle", false, "Use maximum stealth settings (1 worker, random order)")
+	cmd.Flags().BoolVar(&discoverThrottle, "throttle", false, "Use low-and-slow pacing (1 worker, 1 conn/s, random order)")
 }
 
 func init() {

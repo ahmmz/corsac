@@ -122,8 +122,8 @@ func run(t *testing.T, wantCode int, args ...string) (string, string) {
 }
 
 var (
-	buildInfoLine     = regexp.MustCompile(`(?m)^(Go|Platform)\s+.*$`)
-	inlinePlatformTag = regexp.MustCompile(`Platform [a-z0-9_]+/[a-z0-9_]+`)
+	buildInfoLine     = regexp.MustCompile(`(?m)^((?:Go|Platform):?\s+).*$`)
+	inlinePlatformTag = regexp.MustCompile(`\([a-z0-9_]+/[a-z0-9_]+\)`)
 )
 
 // scrub replaces machine-specific paths and values with fixed placeholders.
@@ -131,8 +131,8 @@ func scrub(text string, paths map[string]string) string {
 	for path, placeholder := range paths {
 		text = strings.ReplaceAll(text, path, placeholder)
 	}
-	text = buildInfoLine.ReplaceAllString(text, "$1 <value>")
-	return inlinePlatformTag.ReplaceAllString(text, "Platform <value>")
+	text = buildInfoLine.ReplaceAllString(text, "${1}<value>")
+	return inlinePlatformTag.ReplaceAllString(text, "(<value>)")
 }
 
 func requireNotExist(t *testing.T, path string) {

@@ -41,7 +41,7 @@ Flags:
       --max-targets int            Maximum number of unique hosts expanded from
                                    target patterns (default 1000000)
       --randomize                  Randomize host discovery order (default true)
-      --throttle                   Use maximum stealth settings (1 worker,
+      --throttle                   Use low-and-slow pacing (1 worker, 1 conn/s,
                                    random order)
       --honeypot-auth-probe        Probe all hosts with a dummy login to detect
                                    catch-all honeypots (suspicious banners are

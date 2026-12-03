@@ -130,12 +130,12 @@ func TestVersionFlag(t *testing.T) {
 		verbose bool
 		want    string
 	}{
-		{name: "default", want: "Corsac 1.2.3\nCommit abc1234 | Built 2026-01-02 | Platform " + platform + "\n"},
+		{name: "default", want: "Corsac v1.2.3 (" + platform + ")\n"},
 		{
 			name:    "verbose",
 			verbose: true,
-			want: "Corsac 1.2.3\nCommit abc1234 | Built 2026-01-02 | Platform " + platform +
-				"\nGo " + runtime.Version() + "\n",
+			want: "Corsac v1.2.3\nCommit:   abc1234\nBuilt:    2026-01-02\nPlatform: " + platform +
+				"\nGo:       " + runtime.Version() + "\n",
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {

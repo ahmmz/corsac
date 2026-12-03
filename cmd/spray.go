@@ -66,7 +66,7 @@ func init() {
 	sprayCmd.Flags().IntVar(&sprayMaxRate, "max-rate", 0, "Maximum connections per second (0 is unlimited)")
 	sprayCmd.Flags().IntVar(&sprayMaxTargets, "max-targets", target.DefaultMaxEnumeratedHosts, "Maximum number of unique hosts expanded from target filters")
 	sprayCmd.Flags().BoolVar(&sprayRandomize, "randomize", true, "Randomize host spraying order (Fail2Ban evasion)")
-	sprayCmd.Flags().BoolVar(&sprayThrottle, "throttle", false, "Use maximum stealth settings (1 concurrent worker, 20s delay, random order)")
+	sprayCmd.Flags().BoolVar(&sprayThrottle, "throttle", false, "Use low-and-slow pacing (1 worker, 20s delay, 1 conn/s, random order)")
 
 	addProxyFlags(sprayCmd)
 }

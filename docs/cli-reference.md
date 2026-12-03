@@ -104,7 +104,7 @@ corsac discover scan
 | `--max-rate` | `int` | `0` | Maximum connections per second (0 is unlimited) |
 | `--max-targets` | `int` | `1000000` | Maximum number of unique hosts expanded from target patterns |
 | `--randomize` | `bool` | `true` | Randomize host discovery order |
-| `--throttle` | `bool` | `false` | Use maximum stealth settings (1 worker, random order) |
+| `--throttle` | `bool` | `false` | Use low-and-slow pacing (1 worker, 1 conn/s, random order) |
 | `--honeypot-auth-probe` | `bool` | `false` | Probe all hosts with a dummy login to detect catch-all honeypots (suspicious banners are always probed) |
 | `--proxy` | `string` | `` | Proxy jump host address (e.g. 10.42.0.14:2222) |
 | `--proxy-user` | `string` | `root` | Proxy SSH username |
@@ -148,7 +148,7 @@ corsac discover grep .
 | `--max-rate` | `int` | `0` | Maximum connections per second (0 is unlimited) |
 | `--max-targets` | `int` | `1000000` | Maximum number of unique hosts expanded from target patterns |
 | `--randomize` | `bool` | `true` | Randomize host discovery order |
-| `--throttle` | `bool` | `false` | Use maximum stealth settings (1 worker, random order) |
+| `--throttle` | `bool` | `false` | Use low-and-slow pacing (1 worker, 1 conn/s, random order) |
 | `--active` | `bool` | `false` | Probe extracted targets for SSH services |
 | `--proxy` | `string` | `` | Proxy jump host address (e.g. 10.42.0.14:2222) |
 | `--proxy-user` | `string` | `root` | Proxy SSH username |
@@ -430,7 +430,7 @@ corsac spray
 | `--max-rate` | `int` | `0` | Maximum connections per second (0 is unlimited) |
 | `--max-targets` | `int` | `1000000` | Maximum number of unique hosts expanded from target filters |
 | `--randomize` | `bool` | `true` | Randomize host spraying order (Fail2Ban evasion) |
-| `--throttle` | `bool` | `false` | Use maximum stealth settings (1 concurrent worker, 20s delay, random order) |
+| `--throttle` | `bool` | `false` | Use low-and-slow pacing (1 worker, 20s delay, 1 conn/s, random order) |
 | `--proxy` | `string` | `` | Proxy jump host address (e.g. 10.42.0.14:2222) |
 | `--proxy-user` | `string` | `root` | Proxy SSH username |
 | `--proxy-pass` | `string` | `` | Proxy SSH password |

@@ -19,6 +19,25 @@ func TestVersion(t *testing.T) {
 	golden.RequireEqual(t, result.String())
 }
 
+func TestVersionDefaultSingleLine(t *testing.T) {
+	var result bytes.Buffer
+	p := newTestTerminalWithOptions(&result, io.Discard, testOptions{Interactive: true, Unicode: true, Width: 80})
+	info := BuildInfo{
+		Version:  "0.1.0",
+		Commit:   "b8faf26daaabb4430fdd6814cb29e642f4430381",
+		Date:     "2026-12-02T00:42:03Z",
+		Go:       "go1.27.4",
+		Platform: "darwin/amd64",
+	}
+	if err := p.Version(info); err != nil {
+		t.Fatal(err)
+	}
+	want := "Corsac v0.1.0 (darwin/amd64)\n"
+	if got := result.String(); got != want {
+		t.Fatalf("Version() = %q, want %q", got, want)
+	}
+}
+
 func TestVersionNarrow(t *testing.T) {
 	var result bytes.Buffer
 	p := newTestTerminalWithOptions(&result, io.Discard, testOptions{Interactive: true, Width: 17, Verbose: true})

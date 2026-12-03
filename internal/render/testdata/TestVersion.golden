@@ -1,6 +1,5 @@
-  ✦ Corsac v1.2.3
-
-  ▸ Commit    3734587
-    Built     2026-11-23T05:00:00Z
-    Platform  linux/amd64
-    Go        go1.27.4
+Corsac v1.2.3
+Commit:   3734587
+Built:    2026-11-23T05:00:00Z
+Platform: linux/amd64
+Go:       go1.27.4

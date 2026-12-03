@@ -73,10 +73,10 @@ corsac discover scan 10.42.0.0/24 -p 22,2222
 corsac credential import credentials.txt
 corsac credential add deploy ./id_ed25519
 
-# 3. Test queued (host, credential) pairs
+# 3. Spray discovered hosts with stored credentials
 corsac spray --include 10.42.0.0/24
 
-# 4. Collect host triage artifacts using the highest-privilege login per host
+# 4. Collect files and command output using the highest-privilege login per host
 corsac collect
 
 # 5. View confirmed logins and privilege levels
@@ -124,7 +124,7 @@ Flagged honeypots are highlighted in `corsac discover list` (or filtered with `-
 
 ### Passive local recon and file mining
 
-Running `corsac discover` with no arguments reads local system sources without sending probe traffic: network interfaces, the ARP cache, the default gateway, `/etc/hosts`, `/etc/hosts.allow`, SSH `known_hosts` and client config files, and local firewall rules. Extracted candidates are saved to `.corsac/temp/recon-targets-<timestamp>.txt` so you can review them before passing the file to `corsac discover scan --from-file`.
+Running `corsac discover` with no arguments reads local system sources without sending probe traffic: network interfaces, the ARP cache, the default gateway, `/etc/hosts`, `/etc/hosts.allow`, SSH `known_hosts` and client config files, and local firewall rules. Extracted candidates are saved to `.corsac/temp/recon-targets.txt` so you can review them before passing the file to `corsac discover scan --from-file`.
 
 To extract IPs and hostnames from existing logs, configuration trees, or collected directories (and optionally probe them immediately with `--active`):
 
@@ -206,7 +206,7 @@ corsac credential delete --id 4
 
 ### Queue ordering and stop policy
 
-For each host, Corsac orders queued credentials by privilege likelihood and authentication utility:
+For each host, Corsac tries higher-privilege accounts and passwords first:
 
 1. `root`
 2. `admin`, `administrator`, `sysadmin`
@@ -222,7 +222,7 @@ When a credential authenticates, Corsac probes the session and saves one of thre
 By default, a worker stops testing further credentials against a host as soon as it obtains `Root` or `Sudo` access on that host. If an unprivileged login succeeds without sudo, the worker keeps testing remaining credentials in search of a privileged account.
 
 - Pass `--stop-on-first-success` (`-c`) to stop testing a host after the first valid login of any privilege level.
-- Pass `--all` (`-a`) to test every queued credential pair, including on hosts where root or sudo access was already found.
+- Pass `--all` (`-a`) to test every pending credential, even on hosts where root or sudo access was already found.
 - Pass `--retest` to re-verify only the credentials that previously succeeded and refresh their privilege and OS metadata.
 
 ### OpenSSH `PerSourcePenalties` and rate control
@@ -232,7 +232,7 @@ OpenSSH 9.8+ enables `PerSourcePenalties` by default, blocking a source IP once 
 If a server drops connections or triggers a source penalty mid-spray, the worker trips a per-host circuit breaker after 4 consecutive transport errors and leaves the remaining credentials marked untested so the next `corsac spray` run picks them up cleanly.
 
 ```bash
-# Spray all pending pairs in the local scope (host order is randomized by default)
+# Spray all untested hosts and credentials in the local scope (host order is randomized by default)
 corsac spray
 
 # Restrict to a subnet or specific account, key fingerprint, source host, or credential ID
@@ -243,7 +243,7 @@ corsac spray --source 10.42.0.11 --cred-id 3,5
 # Tune concurrency, per-host delay (default 100ms), and global connection rate
 corsac spray --concurrency 5 --delay 1500ms --max-rate 10 --auth-timeout 5s
 
-# Maximum stealth mode (1 worker, 20s per-host delay, 1 conn/s max-rate, random order)
+# Low-and-slow pacing (1 worker, 20s per-host delay, 1 conn/s max rate, random order)
 corsac spray --throttle
 ```
 
@@ -278,7 +278,7 @@ corsac discover scan 10.99.0.0/24 \
 
 ### Proxy scopes and shared host keys
 
-Every host and credential entry in `corsac.db` is keyed by `(address, proxy_scope)`. Direct connections use scope `local`. Connections made with `--proxy 10.42.0.14:2222` use scope `10.42.0.14:2222`. If two internal networks behind different jump hosts both use `10.99.0.0/24`, their hosts, credential queues, and collected files stay isolated.
+Every host and credential entry in `corsac.db` is isolated by target address and proxy scope. Direct connections use scope `local`. Connections made with `--proxy 10.42.0.14:2222` use scope `10.42.0.14:2222`. If two internal networks behind different jump hosts both use `10.99.0.0/24`, their hosts, credential queues, and collected files stay isolated.
 
 Across scopes and interfaces, Corsac also correlates hosts by their SSH host key fingerprint. When multiple IPs present the same host key (for example, a dual-homed server reachable on two subnets, or cloned VM images sharing `/etc/ssh/ssh_host_*_key`), `corsac spray` propagates known credential outcomes across matching fingerprints, and `corsac report --view host-keys` groups them together:
 
@@ -372,7 +372,7 @@ corsac shell admin@10.42.0.11:22
 
 When the selected credential has `Sudo NOPASSWD` or passworded `sudo`, `corsac shell` elevates the interactive bash session to `root` automatically on login. It also starts an authenticated local HTTP transfer server bound to `127.0.0.1` and exposes it inside the remote session over an SSH remote port forward with three shell helpers:
 
-- `xlf` lists files staged in `.corsac/upload/` on your operator machine.
+- `xlf` lists files staged in `.corsac/upload/` on your local machine.
 - `xdl <file> [dest]` downloads a staged file from `.corsac/upload/` to the remote host (and auto-extracts `.tar.gz` / `.tgz` archives).
 - `xul <path> [dest_name]` uploads a file or directory (auto-archived as `.tar.gz`) from the remote host back to `.corsac/collection/<scope>/<host>/manual/`.
 
@@ -438,7 +438,7 @@ By default, all workspace state is stored under `.corsac/` with `0700` directory
 ├── collection/
 │   ├── local/                # Artifacts from directly reachable hosts
 │   │   └── 10.42.0.11_22/
-│   │       ├── <timestamp>/  # Automated profile collection session (files, directories, commands)
+│   │       ├── session-<id>/ # Automated profile collection session (files, directories, commands)
 │   │       └── manual/       # Files retrieved via corsac download or xul in corsac shell
 │   └── proxy-<sha256>/       # Artifacts from hosts reached through a --proxy scope
 ├── reports/                  # Saved report outputs included in corsac export

@@ -3,6 +3,7 @@ package render
 import (
 	"strings"
 
+	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -15,7 +16,7 @@ type BuildInfo struct {
 }
 
 func (p *Terminal) Version(info BuildInfo) error {
-	version := sanitize(info.Version)
+	version := formatVersionTag(sanitize(info.Version))
 	commit := sanitize(info.Commit)
 	date := sanitize(info.Date)
 	goVer := sanitize(info.Go)
@@ -23,42 +24,43 @@ func (p *Terminal) Version(info BuildInfo) error {
 
 	nameText := p.result.theme.Body.Bold(true).Render("Corsac")
 	vText := p.result.theme.Title.Render(version)
-	if p.ResultInteractive() && p.result.unicode && p.width() >= 40 {
-		header := "  " + p.result.theme.Title.Render(p.result.symbols.Sparkle+" ") + nameText + " " + vText + "\n"
-		p.writeResult(header)
-		p.Blank()
-		fields := []field{
-			{Label: "Commit", Value: commit, Style: p.result.theme.Path},
-			{Label: "Built", Value: date, Style: p.result.theme.Body},
-			{Label: "Platform", Value: platform, Style: p.result.theme.Body},
+
+	var lines []string
+	if !p.verbose {
+		line := nameText + " " + vText
+		if platform != "" {
+			line += " " + p.result.theme.Muted.Render("("+platform+")")
 		}
-		if p.verbose {
-			fields = append(fields,
-				field{Label: "Go", Value: goVer, Style: p.result.theme.Info},
-			)
+		lines = []string{line}
+	} else {
+		rows := []struct {
+			label string
+			value string
+			style lipgloss.Style
+		}{
+			{label: "Commit:", value: commit, style: p.result.theme.Body},
+			{label: "Built:", value: date, style: p.result.theme.Body},
+			{label: "Platform:", value: platform, style: p.result.theme.Body},
+			{label: "Go:", value: goVer, style: p.result.theme.Info},
 		}
-		p.fields(fields...)
-		return p.Err()
-	}
-
-	line1 := nameText + " " + vText
-
-	sepStyled := p.result.theme.Muted.Render(" " + p.result.symbols.Separator + " ")
-	meta1 := p.result.theme.Muted.Render("Commit ") + p.result.theme.Path.Render(commit) + sepStyled +
-		p.result.theme.Muted.Render("Built ") + p.result.theme.Body.Render(date) + sepStyled +
-		p.result.theme.Muted.Render("Platform ") + p.result.theme.Body.Render(platform)
-
-	lines := []string{line1, meta1}
-	if p.verbose {
-		meta2 := p.result.theme.Muted.Render("Go ") + p.result.theme.Info.Render(goVer)
-		lines = append(lines, meta2)
+		maxLabel := 0
+		for _, r := range rows {
+			if w := ansi.StringWidth(r.label); w > maxLabel {
+				maxLabel = w
+			}
+		}
+		lines = make([]string, 0, len(rows)+1)
+		lines = append(lines, nameText+" "+vText)
+		for _, r := range rows {
+			pad := strings.Repeat(" ", maxLabel-ansi.StringWidth(r.label)+1)
+			lines = append(lines, p.result.theme.Muted.Render(r.label+pad)+r.style.Render(r.value))
+		}
 	}
 
 	width := p.width()
 	for _, l := range lines {
 		if width > 0 && p.ResultInteractive() && ansi.StringWidth(l) > width {
-			wrapped := ansi.Wrap(l, width, " ")
-			for _, wl := range strings.Split(wrapped, "\n") {
+			for _, wl := range wrapFieldLines(l, width) {
 				p.writeResult(wl + "\n")
 			}
 		} else {
@@ -66,4 +68,11 @@ func (p *Terminal) Version(info BuildInfo) error {
 		}
 	}
 	return p.Err()
+}
+
+func formatVersionTag(version string) string {
+	if len(version) > 0 && version[0] >= '0' && version[0] <= '9' {
+		return "v" + version
+	}
+	return version
 }
