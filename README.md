@@ -47,7 +47,7 @@ gh attestation verify corsac_<version>_<os>_<arch>.tar.gz --repo ahmmz/corsac
 
 ### Build from source
 
-Corsac compiles as a single static binary with `CGO_ENABLED=0` (SQLite is compiled in via `modernc.org/sqlite`, so no C toolchain is required). Building from source requires Go 1.27.4 or newer:
+Corsac compiles as a single static binary with `CGO_ENABLED=0` (SQLite is compiled in via `modernc.org/sqlite`, so no C toolchain is required). Building from source requires Go 1.27.5 or newer:
 
 ```bash
 git clone https://github.com/ahmmz/corsac.git
